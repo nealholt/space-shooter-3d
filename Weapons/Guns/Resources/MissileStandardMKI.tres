@@ -9,5 +9,4 @@ damage = 20.0
 bullet_speed = 400.0
 bullet_timeout = 9.0
 timeout_vary_percent = 0.0
-fire_rate = 0.1
 metadata/_custom_type_script = "uid://bflupvkh65uf"

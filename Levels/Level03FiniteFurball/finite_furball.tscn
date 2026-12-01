@@ -67,6 +67,26 @@ pos = Vector3(0, 30, -20)
 with_shield = true
 metadata/_custom_type_script = "uid://brtcagxxyp2up"
 
+[sub_resource type="Resource" id="Resource_shrol"]
+script = ExtResource("2_efo7r")
+ship_type = 2
+with_shield = true
+metadata/_custom_type_script = "uid://brtcagxxyp2up"
+
+[sub_resource type="Resource" id="Resource_erp8q"]
+script = ExtResource("2_efo7r")
+pos = Vector3(-100, 0, 0)
+metadata/_custom_type_script = "uid://brtcagxxyp2up"
+
+[sub_resource type="Resource" id="Resource_5feyy"]
+script = ExtResource("2_efo7r")
+metadata/_custom_type_script = "uid://brtcagxxyp2up"
+
+[sub_resource type="Resource" id="Resource_4mbm2"]
+script = ExtResource("2_efo7r")
+pos = Vector3(100, 0, 0)
+metadata/_custom_type_script = "uid://brtcagxxyp2up"
+
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_hrnrq"]
 panorama = ExtResource("2_63f46")
 
@@ -91,6 +111,8 @@ adjustment_saturation = 1.3
 script = ExtResource("1_efo7r")
 wave1 = Array[ExtResource("2_efo7r")]([SubResource("Resource_l6vaf"), SubResource("Resource_efo7r"), SubResource("Resource_hodok"), SubResource("Resource_u6pye"), SubResource("Resource_5sq2g")])
 wave2 = Array[ExtResource("2_efo7r")]([SubResource("Resource_a6i4m"), SubResource("Resource_tw28n"), SubResource("Resource_bxoul"), SubResource("Resource_idvqa"), SubResource("Resource_asa3q")])
+wave3 = Array[ExtResource("2_efo7r")]([SubResource("Resource_shrol")])
+wave3_recurring = Array[ExtResource("2_efo7r")]([SubResource("Resource_erp8q"), SubResource("Resource_5feyy"), SubResource("Resource_4mbm2")])
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=500347851]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
@@ -171,3 +193,8 @@ is_player = true
 
 [node name="VictoryLayer" parent="." unique_id=1967853426 instance=ExtResource("10_e7r6c")]
 visible = false
+
+[node name="Timer" type="Timer" parent="." unique_id=946154798]
+wait_time = 40.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

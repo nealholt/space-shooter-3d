@@ -17,24 +17,32 @@ var NPC_CONTROLLER_SCENE:PackedScene = load("res://Controllers/npc_controller.ts
 func new_npc_fighter(ship_spawn_res:ShipSpawnResource) -> Ship:
 	# Create a new fighter
 	var f:Ship
+	var movement_stats:ControllerStats
 	# Different sized ships have different shield sizes
 	var shield_scale:float = 100.0
 	
 	match ship_spawn_res.ship_type:
 		SHIP_TYPE.FIGHTER:
 			f = FIGHTER_SCENE.instantiate()
+			f.stats = load("res://Ships/Resources/ship_stats_fighter.tres")
+			movement_stats = load("res://Controllers/Resources/controller_stats_fighter.tres")
 			shield_scale = 20.0
 		SHIP_TYPE.CORVETTE:
 			f = CORVETTE_SCENE.instantiate()
+			f.stats = load("res://Ships/Resources/ship_stats_corvette.tres")
+			movement_stats = load("res://Controllers/Resources/controller_stats_fighter.tres")
 			shield_scale = 30.0
 		SHIP_TYPE.CAPSHIP_FRIGATE:
 			f = CAPSHIP_FRIGATE_SCENE.instantiate()
-			shield_scale = 150.0 # TODO TESTING ???
+			f.stats = load("res://Ships/Resources/ship_stats_capitalshipfrigate.tres")
+			movement_stats = load("res://Controllers/Resources/controller_stats_capship_forward.tres")
+			shield_scale = 180.0 # TODO TESTING ???
 		_: # Default / Otherwise
 			push_error('Unrecognized ship type ',ship_spawn_res.ship_type)
 	
 	# Attach an NPC controller
 	var controller :CharacterBodyControlParent = NPC_CONTROLLER_SCENE.instantiate()
+	controller.stats = movement_stats
 	f.add_child(controller)
 	f.controller = controller
 	# Attach a shield
