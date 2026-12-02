@@ -137,8 +137,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.455)
 [node name="ObstacleDetector" parent="." unique_id=735341060 instance=ExtResource("27_lbswy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.384907)
 
-[node name="ShieldTransitAudio" parent="." unique_id=992133318 node_paths=PackedStringArray("shield_to_ignore") instance=ExtResource("29_f4jgf")]
-shield_to_ignore = NodePath("")
+[node name="ShieldTransitAudio" parent="." unique_id=992133318 instance=ExtResource("29_f4jgf")]
 
 [node name="TargetReticles" parent="." unique_id=2083337324 node_paths=PackedStringArray("hitbox") instance=ExtResource("29_mamsf")]
 target_text = "Corvette"

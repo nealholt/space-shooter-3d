@@ -56,18 +56,22 @@ func check_win_loss(dead_thing:Ship) -> void:
 	print('advancing to wave ',current_wave) # TODO TESTING
 	
 	if 2 == current_wave:
+		adjust_wave_and_spawn(wave2, time_to_wave2, wave2_offset)
+		# TODO DELETEME
 		# Reposition wave2 relative to player position
-		for w:ShipSpawnResource in wave2:
-			w.pos += Ship.player.global_position + wave2_offset
-			w.direction = -wave2_offset
-		spawn_wave.call_deferred(wave2, time_to_wave2)
+		#for w:ShipSpawnResource in wave2:
+			#w.pos += Ship.player.global_position + wave2_offset
+			#w.direction = -wave2_offset
+		#spawn_wave.call_deferred(wave2, time_to_wave2)
 
 	elif 3 == current_wave:
+		adjust_wave_and_spawn(wave3, time_to_wave3, wave3_offset)
+		# TODO DELETEME
 		# Reposition wave3 relative to player position
-		for w:ShipSpawnResource in wave3:
-			w.pos += Ship.player.global_position + wave3_offset
-			w.direction = -wave3_offset
-		spawn_wave.call_deferred(wave3, time_to_wave3)
+		#for w:ShipSpawnResource in wave3:
+			#w.pos += Ship.player.global_position + wave3_offset
+			#w.direction = -wave3_offset
+		#spawn_wave.call_deferred(wave3, time_to_wave3)
 		# Begin timer for recurring wave 3 spawn
 		# unless it's already begun
 		if timer.is_stopped():
@@ -82,8 +86,26 @@ func check_win_loss(dead_thing:Ship) -> void:
 # Spawn recurring waves during wave 3
 func _on_timer_timeout() -> void:
 	print('Spawning recurring wave 3') # TODO TESTING
+	adjust_wave_and_spawn(wave3_recurring, time_to_wave3_recurring, wave3_recurring_offset)
+	# TODO DELETEME
 	# Reposition wave3_recurring relative to player position
-	for w:ShipSpawnResource in wave3_recurring:
-		w.pos += Ship.player.global_position + wave3_recurring_offset
-		w.direction = -wave3_recurring_offset
-	spawn_wave.call_deferred(wave3_recurring, time_to_wave3_recurring)
+	#for w:ShipSpawnResource in wave3_recurring:
+		#w.pos += Ship.player.global_position + wave3_recurring_offset
+		#w.direction = -wave3_recurring_offset
+	#spawn_wave.call_deferred(wave3_recurring, time_to_wave3_recurring)
+
+
+# Reposition the given wave relative to the player with the given offset
+# then spawn in the wave with a time_to_wave delay.
+# This is done so that the spawn in always occurs a particular
+# orientation and distance from the player, regardless of where
+# the player moves to in the battle volume.
+func adjust_wave_and_spawn(
+	wave:Array[ShipSpawnResource],
+	time_to_wave:float,
+	wave_offset:Vector3
+) -> void:
+	for w:ShipSpawnResource in wave:
+		w.pos += Ship.player.global_position + wave_offset
+		w.direction = -wave_offset
+	spawn_wave.call_deferred(wave, time_to_wave)
