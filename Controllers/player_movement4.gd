@@ -41,9 +41,14 @@ var pitch_std_right_stick: float = 0.4
 
 var is_dead :bool = false
 
-# Reference to engine audiovisuals. ship.gd is responsible for
-# setting up this reference.
-var engineAV:EngineAV
+# Use state to control audio in EngineAV class
+enum EngineState {
+	DEFAULT,
+	AFTERBURNER,
+	DRIFT,
+	BRAKE
+}
+var state :EngineState = EngineState.DEFAULT
 
 
 func _ready() -> void:
@@ -77,18 +82,18 @@ func move_and_turn(mover:Ship, delta:float) -> void:
 	#Brake
 	if InputManager.im.brake:
 		stats = stats_brake
-		engineAV.shift2brake(0.0)
+		state = EngineState.BRAKE
 	#Accelerate
 	elif InputManager.im.accelerate:
 		stats = stats_accel
-		engineAV.shift2afterburners(4.0)
+		state = EngineState.AFTERBURNER
 	#Drift
 	elif InputManager.im.drift:
 		stats = stats_drift
-		engineAV.shift2drift(1.0)
+		state = EngineState.DRIFT
 	else:
 		stats = stats_standard
-		engineAV.shift2default(2.0)
+		state = EngineState.DEFAULT
 	
 	# Lerp current impulse toward goal impulse.
 	# The 1-exp is for frame rate independent lerp. This is
@@ -169,16 +174,16 @@ func move_and_turn_v5(mover:Ship, delta:float) -> void:
 	#Accelerate
 	if InputManager.im.accelerate:
 		stats = stats_accel
-		engineAV.shift2afterburners(4.0)
+		state = EngineState.AFTERBURNER
 	#Drift
 	elif InputManager.im.drift:
 		stats = stats_drift
-		engineAV.shift2drift(1.0)
+		state = EngineState.DRIFT
 		# Drifting cancels heading reset
 		#heading_reset_countdown = 0.0
 	else:
 		stats = stats_standard
-		engineAV.shift2default(2.0)
+		state = EngineState.DEFAULT
 	
 	# Lerp current impulse toward goal impulse.
 	# The 1-exp is for frame rate independent lerp. This is
