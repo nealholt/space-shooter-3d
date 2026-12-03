@@ -13,4 +13,5 @@ max_health = 150.0
 target_reticle_text = "Corvette"
 guns = Array[ExtResource("1_b4dh5")]([ExtResource("2_iqula"), ExtResource("2_ija12"), ExtResource("9_4rfpq")])
 missile_launcher = ExtResource("8_v432y")
+countermeasure = 1
 metadata/_custom_type_script = "uid://llcl4ev3hi63"

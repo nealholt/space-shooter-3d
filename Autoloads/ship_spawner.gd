@@ -36,7 +36,7 @@ func new_npc_fighter(ship_spawn_res:ShipSpawnResource) -> Ship:
 			f = CAPSHIP_FRIGATE_SCENE.instantiate()
 			f.stats = load("res://Ships/Resources/ship_stats_capitalshipfrigate.tres")
 			movement_stats = load("res://Controllers/Resources/controller_stats_capship_forward.tres")
-			shield_scale = 240.0 # TODO TESTING ???
+			shield_scale = 350.0
 		_: # Default / Otherwise
 			push_error('Unrecognized ship type ',ship_spawn_res.ship_type)
 	

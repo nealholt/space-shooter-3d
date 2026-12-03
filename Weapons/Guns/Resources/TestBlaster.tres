@@ -5,10 +5,10 @@
 [resource]
 script = ExtResource("1_fwod1")
 name = "Test Beam"
-bullet_type = 7
+bullet_type = 3
 damage = 9999.0
 bullet_speed = 500.0
 bullet_timeout = 4.0
-fire_rate = 0.5
+fire_rate = 2.0
 fire_sound = 8
 metadata/_custom_type_script = "uid://bflupvkh65uf"

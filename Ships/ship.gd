@@ -133,13 +133,22 @@ func _ready() -> void:
 	# Set up missile launcher, if any
 	if missile_lock and controller:
 		missile_lock.setup_missile_lock_group(self, stats.missile_launcher, is_player)
+	# Add self (CharacterBody3D) to collision exceptions so
+	# bullets don't hit self.
+	collision_exceptions.push_back(self)
+	# Add shield, if any, to collision exceptions
+	if shield:
+		collision_exceptions.push_back(shield.get_damageable_area())
+	# If there's no controller, then don't use physics process
+	if !controller:
+		set_physics_process(false)
 	# Set this ship up differently if it's the player
 	if is_player:
 		# Make this scene statically accessible
 		if player:
 			push_error('ERROR: Unique static Ship.player reference has already been set. This should only ever get set once.')
 		player = self
-		# Connect missile cues tot he player
+		# Connect missile cues to the player
 		MissileCues.mc.connect_to_player(player)
 		# Attach a camera group
 		var cam_group_scene:PackedScene = preload("res://Cameras/camera_group.tscn")
@@ -182,15 +191,6 @@ func _ready() -> void:
 			target_reticles.queue_free.call_deferred()
 		else:
 			target_reticles.setup_from_stats.call_deferred(stats)
-	# Add self (CharacterBody3D) to collision exceptions so
-	# bullets don't hit self.
-	collision_exceptions.push_back(self)
-	# Add shield, if any, to collision exceptions
-	if shield:
-		collision_exceptions.push_back(shield.get_damageable_area())
-	# If there's no controller, then don't use physics process
-	if !controller:
-		set_physics_process(false)
 
 
 func _physics_process(delta:float) -> void:

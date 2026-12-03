@@ -29,7 +29,6 @@ func _ready() -> void:
 
 
 func spawn_wave(wave:Array[ShipSpawnResource], delay:float) -> void:
-	print('spawning wave in ',delay,' seconds') # TODO TESTING
 	for w:ShipSpawnResource in wave:
 		# 0.2 is random percent that delay will be decreased
 		WarpIn.new_warpin(w, self, delay, 0.2)
@@ -37,8 +36,6 @@ func spawn_wave(wave:Array[ShipSpawnResource], delay:float) -> void:
 
 # Override parent class function
 func check_win_loss(dead_thing:Ship) -> void:
-	print('ship died. ',enemy_team.get_child_count()-1,' hostiles remaining') # TODO TESTING
-	
 	# If a friendly died, check for level lost
 	if dead_thing.ally_team != enemy_team.team:
 		super.check_win_loss(dead_thing)
@@ -53,30 +50,16 @@ func check_win_loss(dead_thing:Ship) -> void:
 	
 	# Advance to next wave if all enemies cleared.
 	current_wave += 1
-	print('advancing to wave ',current_wave) # TODO TESTING
 	
 	if 2 == current_wave:
 		adjust_wave_and_spawn(wave2, time_to_wave2, wave2_offset)
-		# TODO DELETEME
-		# Reposition wave2 relative to player position
-		#for w:ShipSpawnResource in wave2:
-			#w.pos += Ship.player.global_position + wave2_offset
-			#w.direction = -wave2_offset
-		#spawn_wave.call_deferred(wave2, time_to_wave2)
-
+	
 	elif 3 == current_wave:
 		adjust_wave_and_spawn(wave3, time_to_wave3, wave3_offset)
-		# TODO DELETEME
-		# Reposition wave3 relative to player position
-		#for w:ShipSpawnResource in wave3:
-			#w.pos += Ship.player.global_position + wave3_offset
-			#w.direction = -wave3_offset
-		#spawn_wave.call_deferred(wave3, time_to_wave3)
 		# Begin timer for recurring wave 3 spawn
 		# unless it's already begun
 		if timer.is_stopped():
-			print('Starting timer for recurring wave 3') # TODO TESTING
-			timer.start(time_to_wave3_recurring)
+			timer.start()
 	
 	# Only check win loss if waves 1,2, and 3 have been completed
 	elif 3 < current_wave:
@@ -85,14 +68,7 @@ func check_win_loss(dead_thing:Ship) -> void:
 
 # Spawn recurring waves during wave 3
 func _on_timer_timeout() -> void:
-	print('Spawning recurring wave 3') # TODO TESTING
 	adjust_wave_and_spawn(wave3_recurring, time_to_wave3_recurring, wave3_recurring_offset)
-	# TODO DELETEME
-	# Reposition wave3_recurring relative to player position
-	#for w:ShipSpawnResource in wave3_recurring:
-		#w.pos += Ship.player.global_position + wave3_recurring_offset
-		#w.direction = -wave3_recurring_offset
-	#spawn_wave.call_deferred(wave3_recurring, time_to_wave3_recurring)
 
 
 # Reposition the given wave relative to the player with the given offset
