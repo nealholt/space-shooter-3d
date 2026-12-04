@@ -75,7 +75,7 @@ func _ready() -> void:
 	# Otherwise, attach guns as children of all the hardpoints
 	var gun_hardpoints:Array = Global.get_group_nodes_on_branch("gun hardpoint", self)
 	for i:int in range(gun_hardpoints.size()):
-		var g:Gun = GunSpawner.new_gun_from_resource(gun_stats, gun_hardpoints[i], false)
+		var g:Gun = GunSpawner.new_gun_from_resource(gun_stats, gun_hardpoints[i])
 		guns.append(g)
 	
 	# Add hit box component to collision exceptions to avoid
@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	# Update profile.orientation_data
 	if target:
 		orientation_data.update_data(global_position,
-			guns[0].stats.bullet_speed, target, global_transform.basis)
+			guns[0].get_bullet_speed(), target, global_transform.basis)
 	
 	# if components are installed, then move the turret
 	if orientation_data.target_pos != Vector3.ZERO:

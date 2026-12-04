@@ -73,7 +73,7 @@ func _ready() -> void:
 
 
 # For now, just copy the stats over
-func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
+func setup_from_resource(gun_stats:GunStats) -> void:
 	# Copy over everything from the gun stats resource
 	# to instance variables.
 	stats = gun_stats.create_instance()
@@ -86,15 +86,6 @@ func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
 		muzzle_flash = gun_stats.muzzle_flash.instantiate()
 		add_child(muzzle_flash)
 		muzzle_flash.rotation_degrees = Vector3(0.0, -180.0, 0.0)
-	# Only player guns have reticles
-	if is_player and gun_stats.reticle:
-		reticle = TextureRect.new()
-		reticle.texture = gun_stats.reticle
-		reticle.size = Vector2(64,64)
-		reticle.self_modulate = Color(1.0,1.0,1.0,0.6)
-		add_child(reticle)
-		# Update the reticle in process
-		set_process(true)
 	if gun_stats.gun_model:
 		gun_model = gun_stats.gun_model.instantiate()
 		add_child(gun_model)
@@ -236,3 +227,16 @@ func is_auto() -> bool:
 
 func get_bullet_speed() -> float:
 	return stats.bullet_speed
+
+
+# This should only be called on guns on the player's ship
+# because this is for the aiming reticle.
+func add_new_reticle() -> void:
+	if !stats.reticle: return
+	reticle = TextureRect.new()
+	reticle.texture = stats.reticle
+	reticle.size = Vector2(64,64)
+	reticle.self_modulate = Color(1.0,1.0,1.0,0.6)
+	add_child(reticle)
+	# Update the reticle in process
+	set_process(true)

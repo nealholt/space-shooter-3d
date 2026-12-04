@@ -114,8 +114,8 @@ func _process(delta: float) -> void:
 
 
 # Override parent function
-func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
-	super.setup_from_resource(gun_stats, is_player)
+func setup_from_resource(gun_stats:GunStats) -> void:
+	super.setup_from_resource(gun_stats)
 	damage_max = gun_stats.damage_max
 	ray_length = gun_stats.ray_length
 	power_on_time = gun_stats.power_on_time

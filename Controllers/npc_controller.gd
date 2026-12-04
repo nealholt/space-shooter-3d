@@ -112,7 +112,7 @@ func move_and_turn(mover:Ship, delta:float) -> void:
 		# But if there is a gun, we want to lead the
 		# target using bullet speed.
 		if gun and gun.stats:
-			temp_speed = gun.stats.bullet_speed
+			temp_speed = gun.get_bullet_speed()
 		# Update orientation_data
 		orientation_data.update_data(
 			mover.global_position, temp_speed,

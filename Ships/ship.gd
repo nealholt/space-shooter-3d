@@ -128,11 +128,11 @@ func _ready() -> void:
 	# weapon handler then reset the weapon handler
 	if weapon_handler:
 		for gun_res:GunStats in stats.guns:
-			GunSpawner.new_gun_from_resource(gun_res, weapon_handler, is_player)
+			GunSpawner.new_gun_from_resource(gun_res, weapon_handler)
 		weapon_handler.reset_weapon_handler()
 	# Set up missile launcher, if any
 	if missile_lock and controller:
-		missile_lock.setup_missile_lock_group(self, stats.missile_launcher, is_player)
+		missile_lock.setup_missile_lock_group(self, stats.missile_launcher)
 	# Add self (CharacterBody3D) to collision exceptions so
 	# bullets don't hit self.
 	collision_exceptions.push_back(self)
@@ -171,8 +171,19 @@ func setup_for_player() -> void:
 	add_child(engineAV)
 	if controller: # Connect engineAV to controller's signals
 		controller.transitioned.connect(engineAV.transition_audio)
-	# Remove player's target reticle
+	# Remove target reticle on this player ship
 	target_reticles.queue_free.call_deferred()
+	# Add aiming reticles for all the guns on this ship
+	if weapon_handler:
+		for g:Gun in weapon_handler.get_children():
+			g.add_new_reticle()
+		weapon_handler.reset_weapon_handler()
+	# Likewise, add aiming reticles for all missile launchers,
+	# which are guns.
+	if missile_lock:
+		for n:Node in missile_lock.get_children():
+			if n is Gun:
+				(n as Gun).add_new_reticle()
 
 func setup_for_npc() -> void:
 	if not is_inside_tree(): await ready

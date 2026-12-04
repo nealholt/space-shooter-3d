@@ -11,8 +11,8 @@ var burst_count:int = 0
 
 
 # Override parent function
-func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
-	super.setup_from_resource(gun_stats, is_player)
+func setup_from_resource(gun_stats:GunStats) -> void:
+	super.setup_from_resource(gun_stats)
 	burst_total = gun_stats.burst_total
 	burst_rate = gun_stats.burst_rate
 

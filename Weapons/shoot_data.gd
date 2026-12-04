@@ -56,7 +56,7 @@ func set_gun(g:Gun) -> void:
 	transform = g.global_transform
 	if g.stats:
 		damage = g.stats.damage
-		bullet_speed = g.stats.bullet_speed
+		bullet_speed = g.get_bullet_speed()
 		bullet_timeout = g.stats.bullet_timeout
 		timeout_vary_percent = g.stats.timeout_vary_percent
 		spread = g.stats.spread

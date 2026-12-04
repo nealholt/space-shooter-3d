@@ -116,7 +116,7 @@ func _ready() -> void:
 	missile_lock.acquiring_offset = acquiring.size/2.0
 
 
-func setup_missile_lock_group(parent_ship:Ship, gun_res:GunStats, is_player:bool) -> void:
+func setup_missile_lock_group(parent_ship:Ship, gun_res:GunStats) -> void:
 	# Get the parent reference
 	my_parent = parent_ship
 	# Connect to controller signals
@@ -126,7 +126,7 @@ func setup_missile_lock_group(parent_ship:Ship, gun_res:GunStats, is_player:bool
 	control.attempt_to_fire_missile.connect(attempt_to_fire_missile)
 	# Set up the missile launched from resource
 	if gun_res:
-		missile_launcher = GunSpawner.new_gun_from_resource(gun_res, self, is_player)
+		missile_launcher = GunSpawner.new_gun_from_resource(gun_res, self)
 
 
 func set_as_NPC() -> void:
