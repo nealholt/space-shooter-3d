@@ -43,6 +43,8 @@ var is_dead :bool = false
 
 func _ready() -> void:
 	super._ready()
+	# This is a player controller
+	is_player = true
 	# Get a backup reference to the default settings
 	stats_standard = stats
 	impulse = stats.impulse

@@ -29,12 +29,6 @@ var countermeasure:Countermeasure
 @export var turret_group:TurretGroup
 @export var weapon_handler:WeaponHandler
 
-# Previously I used a separate scene that inherited from
-# Ship for the player. I'd like to not do that. Setting
-# this variable to true should be all you need to make
-# this ship player-controlled.
-@export var is_player :bool = false
-
 # For testing purposes, I want some ships to just sit there
 # and do nothing. This is easy for fighters and corvettes
 # because by default they do not have a controller attached
@@ -143,10 +137,11 @@ func _ready() -> void:
 	if !controller:
 		set_physics_process(false)
 	# Set this ship up differently if it's the player
-	if is_player:
-		setup_for_player()
-	else: # This is not a player
-		setup_for_npc()
+	if controller:
+		if controller.is_player:
+			setup_for_player()
+		else: # This is not a player
+			setup_for_npc()
 
 
 func setup_for_player() -> void:

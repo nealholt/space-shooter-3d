@@ -18,6 +18,8 @@ signal attempt_to_fire_missile
 @warning_ignore("unused_signal") # Added so the debugger stops nagging me.
 signal transitioned(new_state:EngineState)
 
+# Set to true only if this controller is for a human player
+@export var is_player:bool = false
 @export var stats:ControllerStats
 
 # Currently targeted hitbox
