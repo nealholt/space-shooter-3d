@@ -154,9 +154,6 @@ func _on_load_3_pressed() -> void:
 func _on_load_4_pressed() -> void:
 	load_level("Level04CapitalShipBattle/level04")
 
-func _on_load_5_pressed() -> void:
-	load_level("Level05Furball/level_05")
-
 func _on_load_6_pressed() -> void:
 	load_level("Level06TurretTest/TurretTesting")
 

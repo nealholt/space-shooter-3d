@@ -45,11 +45,11 @@ func can_shoot() -> bool:
 func shoot() -> void:
 	gun.shoot(self)
 
-func set_shooter(_shooter:Node3D) -> void:
-	shooter = _shooter
-	shooter_name = _shooter.get_name()
-	if 'ally_team' in _shooter:
-		shooter_team = _shooter.ally_team
+func set_shooter(shooter_in:Node3D) -> void:
+	shooter = shooter_in
+	shooter_name = shooter_in.get_name()
+	if 'ally_team' in shooter_in:
+		shooter_team = shooter_in.ally_team
 
 func set_gun(g:Gun) -> void:
 	gun = g

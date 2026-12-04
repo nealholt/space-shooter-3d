@@ -14,32 +14,9 @@ signal fired_projectile(p:Projectile)
 # in order to exempt them from collisions.
 # In short, let this gun fire from within shields.
 @onready var shield_detector: Area3D = $ShieldDetector
-# Bullets fired by this gun should ignore collisions
-# with anything in this array
-var collision_exceptions :Array = []
 
 # What sort of bullet to fire:
 @export var stats:GunStats
-
-var firing_rate_timer :Timer
-
-## How many bullets to spawn simultaneously
-@export var simultaneous_shots:int = 1
-
-# Struct containing info about how and where to shoot
-# and who the shooter is
-var data:ShootData
-
-# Squared range of the gun based on bullet speed
-# and bullet duration
-var range_sqd:float
-
-@export var fire_sound: SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
-var fire_sound_active:SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
-@export var reload_sound: SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
-
-var current_mag:int
-var reload_timer:Timer
 
 # Gun visual components
 @export var gun_model : GunModel
@@ -54,8 +31,27 @@ var reload_timer:Timer
 # ships.
 @export var reticle : TextureRect
 
+var firing_rate_timer :Timer
+
+# Struct containing info about how and where to shoot
+# and who the shooter is
+var data:ShootData
+
+# Squared range of the gun based on bullet speed
+# and bullet duration
+var range_sqd:float
+
+var fire_sound_active:SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
+
+var current_mag:int
+var reload_timer:Timer
+
 # So guns can know what team they're on
 var ally_team:String
+
+# Bullets fired by this gun should ignore collisions
+# with anything in this array
+var collision_exceptions :Array = []
 
 
 # Called when the node enters the scene tree for the first time.
@@ -77,19 +73,16 @@ func setup_from_resource(gun_stats:GunStats) -> void:
 	# Copy over everything from the gun stats resource
 	# to instance variables.
 	stats = gun_stats.create_instance()
-	# TODO LEFT OFF HERE
-	simultaneous_shots = gun_stats.simultaneous_shots
-	fire_sound = gun_stats.fire_sound
-	reload_sound = gun_stats.reload_sound
-	position = gun_stats.position
-	if gun_stats.muzzle_flash:
-		muzzle_flash = gun_stats.muzzle_flash.instantiate()
+	
+	position = stats.position
+	if stats.muzzle_flash:
+		muzzle_flash = stats.muzzle_flash.instantiate()
 		add_child(muzzle_flash)
 		muzzle_flash.rotation_degrees = Vector3(0.0, -180.0, 0.0)
-	if gun_stats.gun_model:
-		gun_model = gun_stats.gun_model.instantiate()
+	if stats.gun_model:
+		gun_model = stats.gun_model.instantiate()
 		add_child(gun_model)
-		gun_model.position = gun_stats.model_adjust
+		gun_model.position = stats.model_adjust
 	# If the bullets are laser guided and there is not
 	# already a ray cast attached, then attach one
 	if stats.bullet_type == BulletSpawner.BULLET_TYPE.LASER_GUIDED_MISSILE and !ray:
@@ -133,8 +126,8 @@ func shoot(shootDat:ShootData) -> void:
 	if muzzle_flash:
 		muzzle_flash.play()
 	# create fire audio stream
-	if fire_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
-		fire_sound_active = AudioManager.play_remote_transform(fire_sound, self) as SoundEffectSetting.SOUND_EFFECT_TYPE
+	if stats.fire_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
+		fire_sound_active = AudioManager.play_remote_transform(stats.fire_sound, self) as SoundEffectSetting.SOUND_EFFECT_TYPE
 	restart_timer()
 	# Copy ShootData reference and further populate it
 	data = shootDat
@@ -143,7 +136,7 @@ func shoot(shootDat:ShootData) -> void:
 	data.ray = ray
 	# Set the aim assist bool based on the data
 	# provided to ShootData. 
-	data.determine_aim_assist(simultaneous_shots)
+	data.determine_aim_assist(stats.simultaneous_shots)
 	# Add in collision exceptions
 	data.collision_exceptions = data.collision_exceptions + collision_exceptions
 	# Actually shoot
@@ -159,7 +152,7 @@ func restart_timer() -> void:
 
 func shoot_actual() -> void:
 	var b:Projectile
-	for i:int in range(simultaneous_shots):
+	for i:int in range(stats.simultaneous_shots):
 		# Create and fire bullet(s)
 		b = BulletSpawner.new_bullet(stats.bullet_type)
 		# Add to team group
@@ -171,7 +164,7 @@ func shoot_actual() -> void:
 		fired_projectile.emit(b)
 	# Spend bullets unless they are supposed to be infinite
 	if stats.magazine_size != stats.INFINITE_AMMO:
-		current_mag -= simultaneous_shots
+		current_mag -= stats.simultaneous_shots
 		# Begin reload
 		if current_mag <= 0:
 			reload()
@@ -191,7 +184,7 @@ func deactivate() -> void:
 		gun_model.stop_animating()
 	# Interrupt firing sound
 	if fire_sound_active != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
-		AudioManager.stop(fire_sound, fire_sound_active, true)
+		AudioManager.stop(stats.fire_sound, fire_sound_active, true)
 	if ray:
 		ray.enabled = false
 
@@ -213,8 +206,8 @@ func _on_reload_timer_timeout() -> void:
 
 func reload() -> void:
 	reload_timer.start(stats.reload_time)
-	if reload_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
-		AudioManager.play_remote_transform(reload_sound, self)
+	if stats.reload_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
+		AudioManager.play_remote_transform(stats.reload_sound, self)
 
 
 func _on_shield_entered(area: Area3D) -> void:

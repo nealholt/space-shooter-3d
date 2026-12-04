@@ -351,7 +351,7 @@ func get_hitbox() -> HitBoxComponent:
 	return hit_box_component
 
 func get_new_shootdata() -> ShootData:
-	var sd:ShootData =ShootData.new()
+	var sd :ShootData = ShootData.new()
 	sd.set_shooter(self)
 	if weapon_handler:
 		sd.set_gun(weapon_handler.current_weapon)

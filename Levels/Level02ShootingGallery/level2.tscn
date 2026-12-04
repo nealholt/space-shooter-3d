@@ -210,7 +210,6 @@ transform = Transform3D(0.23190178, 0.7482441, 0.62157243, -0.97268313, 0.171510
 stats = SubResource("Resource_hbcck")
 controller = NodePath("PlayerMovementV4")
 shield = NodePath("Shield")
-is_player = true
 
 [node name="Shield" parent="BlueTeam/Corvette" unique_id=1992904425 instance=ExtResource("3_6nm7s")]
 transform = Transform3D(29.974916, 1.1795893, 0.33630294, -1.1807598, 29.976597, 0.098493576, -0.33216733, -0.1116457, 29.997955, -0.22791672, 0.31717682, 0.26791763)

@@ -33,10 +33,10 @@ func shoot_actual() -> void:
 	if burst_total <= burst_count:
 		# Cut off firing sound
 		if fire_sound_active != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
-			AudioManager.stop(fire_sound, fire_sound_active, true)
-		if reload_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
+			AudioManager.stop(stats.fire_sound, fire_sound_active, true)
+		if stats.reload_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
 			# Play reload sound
-			AudioManager.play_remote_transform(reload_sound, self)
+			AudioManager.play_remote_transform(stats.reload_sound, self)
 		# Stop firing
 		firing = false
 		burst_count = 0 # Reset burst count
