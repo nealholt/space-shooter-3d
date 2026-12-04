@@ -57,3 +57,13 @@ const INFINITE_AMMO:int = 2**30-1
 @export var ray_length:float = 1000.0 ## Meters
 @export var power_on_time:float = 5.0 ## Seconds
 @export var power_off_time:float = 5.0 ## Seconds
+
+
+# Get a deep copy
+func create_instance() -> GunStats:
+	var instance:GunStats = self.duplicate()
+	# Reset any variables that might have been changed...
+	# ...but I don't think any would have been changed.
+	#instance.health = max_health
+	#instance.block = 0
+	return instance

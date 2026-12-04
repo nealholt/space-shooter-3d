@@ -95,7 +95,8 @@ script = ExtResource("2_lu82t")
 limit = 1
 type = 8
 sound_effect = ExtResource("11_ieupc")
-volume = -8.0
+volume = -12.0
+volume_max = 0.0
 metadata/_custom_type_script = "uid://cr1an6d85yksa"
 
 [sub_resource type="Resource" id="Resource_lapax"]

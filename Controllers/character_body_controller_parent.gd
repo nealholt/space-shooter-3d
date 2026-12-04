@@ -14,6 +14,9 @@ signal line_of_sight_lost
 signal target_updated(new_target:HitBoxComponent)
 @warning_ignore("unused_signal") # Added so the debugger stops nagging me.
 signal attempt_to_fire_missile
+# Currently only used by player controller
+@warning_ignore("unused_signal") # Added so the debugger stops nagging me.
+signal transitioned(new_state:EngineState)
 
 @export var stats:ControllerStats
 
@@ -33,6 +36,16 @@ var y_impulse: float = 0.0 # strafe up / down
 # The following two variables get set by team_setup.gd
 var ally_team:String
 var enemy_team:String
+
+# Use state to control audio in EngineAV class.
+# This is currently only used by player controller
+enum EngineState {
+	DEFAULT,
+	AFTERBURNER,
+	DRIFT,
+	BRAKE
+}
+var engine_state :EngineState = EngineState.DEFAULT
 
 
 func _ready() -> void:

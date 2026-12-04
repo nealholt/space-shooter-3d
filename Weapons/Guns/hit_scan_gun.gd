@@ -33,7 +33,7 @@ func shoot_actual() -> void:
 			data.collision_pos = ray.get_collision_point()
 			data.collision_surf_norm = ray.get_collision_normal()
 			#print("dealt damage")
-			data.damage = damage
+			data.damage = stats.damage
 			collider.damage(data)
 		
 		# Spawn sparks on location of hit

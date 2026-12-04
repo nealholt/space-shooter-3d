@@ -24,47 +24,26 @@ class_name EngineAV extends Node3D
 @onready var engine_audio :AudioStreamPlayer3D = $AudioStreamPlayer3D
 var tween:Tween
 
-# Use state to control whether or not to change audio
-var state :PlayerMovement4.EngineState = PlayerMovement4.EngineState.DEFAULT
-
-var controller:PlayerMovement4
-
 
 func _ready() -> void:
 	engine_audio.play()
 
 
-func _process(_delta: float) -> void:
-	if !controller:
-		push_error('No controller in EngineAV. Was this on purpose? Typically player controller is connected to EngineAV.')
-		set_process(false)
-		return
-	if !('state' in controller):
-		push_error('In EngineAV, Controller doesn\'t have a state.')
-		set_process(false)
-		return
-	if !(controller.state is PlayerMovement4.EngineState):
-		push_error('In EngineAV, Controller\'s state is the wrong type.')
-		set_process(false)
-		return
-	# Update only when the state changes. Stop early if no change
-	if state == controller.state: return
-	# Update state
-	state = controller.state
+func transition_audio(new_state:CharacterBodyControlParent.EngineState) -> void:
 	# Kill any old tweens
 	# Official documentation recommends this pattern for
 	# cutting off the old tween and starting a new one
 	#https://docs.godotengine.org/en/stable/classes/class_tween.html
 	if tween: tween.kill()
 	# Tween to new audio
-	match state:
-		PlayerMovement4.EngineState.DEFAULT:
+	match new_state:
+		CharacterBodyControlParent.EngineState.DEFAULT:
 			shift2default(2.0)
-		PlayerMovement4.EngineState.AFTERBURNER:
+		CharacterBodyControlParent.EngineState.AFTERBURNER:
 			shift2afterburners(4.0)
-		PlayerMovement4.EngineState.DRIFT:
+		CharacterBodyControlParent.EngineState.DRIFT:
 			shift2drift(1.0)
-		PlayerMovement4.EngineState.BRAKE:
+		CharacterBodyControlParent.EngineState.BRAKE:
 			shift2brake(0.0)
 
 

@@ -99,8 +99,7 @@ func _ready() -> void:
 func set_obstacle_detector(obstacle_detector:ObstacleDetector) -> void:
 	# Give every state a reference to the obstacle detector
 	for state_key:String in states:
-		var state:State = states[state_key]
-		state.obstacle_detector = obstacle_detector
+		states[state_key].obstacle_detector = obstacle_detector
 
 
 func move_and_turn(mover:Ship, delta:float) -> void:
@@ -112,8 +111,8 @@ func move_and_turn(mover:Ship, delta:float) -> void:
 		var temp_speed:float = mover.velocity.length()
 		# But if there is a gun, we want to lead the
 		# target using bullet speed.
-		if gun:
-			temp_speed = gun.bullet_speed
+		if gun and gun.stats:
+			temp_speed = gun.stats.bullet_speed
 		# Update orientation_data
 		orientation_data.update_data(
 			mover.global_position, temp_speed,

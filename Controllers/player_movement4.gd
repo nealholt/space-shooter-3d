@@ -41,16 +41,6 @@ var pitch_std_right_stick: float = 0.4
 
 var is_dead :bool = false
 
-# Use state to control audio in EngineAV class
-enum EngineState {
-	DEFAULT,
-	AFTERBURNER,
-	DRIFT,
-	BRAKE
-}
-var state :EngineState = EngineState.DEFAULT
-
-
 func _ready() -> void:
 	super._ready()
 	# Get a backup reference to the default settings
@@ -79,21 +69,27 @@ func move_and_turn(mover:Ship, delta:float) -> void:
 		# Fire countermeasures
 		mover.launch_countermeasures()
 	
+	var new_state :EngineState = engine_state
 	#Brake
 	if InputManager.im.brake:
 		stats = stats_brake
-		state = EngineState.BRAKE
+		new_state = EngineState.BRAKE
 	#Accelerate
 	elif InputManager.im.accelerate:
 		stats = stats_accel
-		state = EngineState.AFTERBURNER
+		new_state = EngineState.AFTERBURNER
 	#Drift
 	elif InputManager.im.drift:
 		stats = stats_drift
-		state = EngineState.DRIFT
+		new_state = EngineState.DRIFT
 	else:
 		stats = stats_standard
-		state = EngineState.DEFAULT
+		new_state = EngineState.DEFAULT
+	
+	# If state changed, emit signal for EngineAV's benefit
+	if engine_state != new_state:
+		engine_state = new_state
+		transitioned.emit(engine_state)
 	
 	# Lerp current impulse toward goal impulse.
 	# The 1-exp is for frame rate independent lerp. This is
@@ -168,22 +164,29 @@ func move_and_turn_v5(mover:Ship, delta:float) -> void:
 		# like an NPC's seek function, otherwise it will
 		# yaw unnaturally.
 	
+	var new_state :EngineState = engine_state
+	
 	#Brake
 	#if im.brake:
 		#pass
 	#Accelerate
 	if InputManager.im.accelerate:
 		stats = stats_accel
-		state = EngineState.AFTERBURNER
+		new_state = EngineState.AFTERBURNER
 	#Drift
 	elif InputManager.im.drift:
 		stats = stats_drift
-		state = EngineState.DRIFT
+		new_state = EngineState.DRIFT
 		# Drifting cancels heading reset
 		#heading_reset_countdown = 0.0
 	else:
 		stats = stats_standard
-		state = EngineState.DEFAULT
+		new_state = EngineState.DEFAULT
+	
+	# If state changed, emit signal for EngineAV's benefit
+	if engine_state != new_state:
+		engine_state = new_state
+		transitioned.emit(engine_state)
 	
 	# Lerp current impulse toward goal impulse.
 	# The 1-exp is for frame rate independent lerp. This is
@@ -246,7 +249,7 @@ func shoot(shoot_dat:ShootData) -> void:
 		# If an automatic weapon is selected and shoot is pressed
 		# or a semiauto weapon is selected and shoot was just pressed,
 		# then shoot.
-		if (shoot_dat.gun.automatic and InputManager.im.shoot_pressed) or (!shoot_dat.gun.automatic and InputManager.im.shoot_just_pressed):
+		if (shoot_dat.gun.is_auto() and InputManager.im.shoot_pressed) or (!shoot_dat.gun.is_auto() and InputManager.im.shoot_just_pressed):
 			shoot_dat.shoot()
 	
 	# MISSILES:

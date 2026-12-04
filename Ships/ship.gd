@@ -144,48 +144,56 @@ func _ready() -> void:
 		set_physics_process(false)
 	# Set this ship up differently if it's the player
 	if is_player:
-		# Make this scene statically accessible
-		if player:
-			push_error('ERROR: Unique static Ship.player reference has already been set. This should only ever get set once.')
-		player = self
-		# Connect missile cues to the player
-		MissileCues.mc.connect_to_player(player)
-		# Attach a camera group
-		var cam_group_scene:PackedScene = preload("res://Cameras/camera_group.tscn")
-		camera_group = cam_group_scene.instantiate()
-		add_child(camera_group)
-		camera_group.switching_cameras.connect(_on_camera_switch)
-		# Add first person camera's near miss detector to collision exceptions
-		# so one's own bullets don't trigger it
-		collision_exceptions.push_back(camera_group.get_first_person_near_miss())
-		collision_exceptions.push_back(camera_group.get_third_person_near_miss())
-		# Attach engine audio visuals
-		var engAV_scene:PackedScene = preload("res://Audio/EngineAudio/engine_audio_visuals.tscn")
-		var engineAV:EngineAV = engAV_scene.instantiate()
-		engineAV.controller = controller
-		add_child(engineAV)
-		# Remove player's target reticle
-		target_reticles.queue_free.call_deferred()
+		setup_for_player()
 	else: # This is not a player
-		# Remove children of the aim assist. This should just
-		# be removing one AudioStreamPlayer
-		if aim_assist and 0 < aim_assist.get_child_count():
-			# Error check
-			if aim_assist.get_child_count() != 1:
-				push_error('Why does aim assist have multiple children? Should be at most one audio player')
-			var aim_child:AudioStreamPlayer = aim_assist.get_child(0)
-			aim_child.queue_free()
-		# Set as a missile lock for NPCs
-		if missile_lock:
-			missile_lock.set_as_NPC()
-		# Turn off the "got hit" audio
-		hit_box_component.turn_off_audio()
-		# Attach target reticle
-		if stats.target_reticle_text == 'NONE':
-			target_reticles.queue_free.call_deferred()
-		else:
-			target_reticles.setup_from_stats.call_deferred(stats)
+		setup_for_npc()
 
+
+func setup_for_player() -> void:
+	if not is_inside_tree(): await ready
+	# Make this scene statically accessible
+	if player:
+		push_error('ERROR: Unique static Ship.player reference has already been set. This should only ever get set once.')
+	player = self
+	# Connect missile cues to the player
+	MissileCues.mc.connect_to_player(player)
+	# Attach a camera group
+	var cam_group_scene:PackedScene = preload("res://Cameras/camera_group.tscn")
+	camera_group = cam_group_scene.instantiate()
+	add_child(camera_group)
+	camera_group.switching_cameras.connect(_on_camera_switch)
+	# Add first person camera's near miss detector to collision exceptions
+	# so one's own bullets don't trigger it
+	collision_exceptions.push_back(camera_group.get_first_person_near_miss())
+	collision_exceptions.push_back(camera_group.get_third_person_near_miss())
+	# Attach engine audio visuals
+	var engineAV:EngineAV = load("res://Audio/EngineAudio/engine_audio_visuals.tscn").instantiate()
+	add_child(engineAV)
+	if controller: # Connect engineAV to controller's signals
+		controller.transitioned.connect(engineAV.transition_audio)
+	# Remove player's target reticle
+	target_reticles.queue_free.call_deferred()
+
+func setup_for_npc() -> void:
+	if not is_inside_tree(): await ready
+	# Remove children of the aim assist. This should just
+	# be removing one AudioStreamPlayer
+	if aim_assist and 0 < aim_assist.get_child_count():
+		# Error check
+		if aim_assist.get_child_count() != 1:
+			push_error('Why does aim assist have multiple children? Should be at most one audio player')
+		var aim_child:AudioStreamPlayer = aim_assist.get_child(0)
+		aim_child.queue_free()
+	# Set as a missile lock for NPCs
+	if missile_lock:
+		missile_lock.set_as_NPC()
+	# Turn off the "got hit" audio
+	hit_box_component.turn_off_audio()
+	# Attach target reticle unless none is requested
+	if stats.target_reticle_text == 'NONE':
+		target_reticles.queue_free.call_deferred()
+	else:
+		target_reticles.setup_from_stats.call_deferred(stats)
 
 func _physics_process(delta:float) -> void:
 	# Update the controller

@@ -106,7 +106,7 @@ func _physics_process(delta: float) -> void:
 	# Update profile.orientation_data
 	if target:
 		orientation_data.update_data(global_position,
-			guns[0].bullet_speed, target, global_transform.basis)
+			guns[0].stats.bullet_speed, target, global_transform.basis)
 	
 	# if components are installed, then move the turret
 	if orientation_data.target_pos != Vector3.ZERO:

@@ -19,28 +19,9 @@ signal fired_projectile(p:Projectile)
 var collision_exceptions :Array = []
 
 # What sort of bullet to fire:
-@export var bullet_type:BulletSpawner.BULLET_TYPE
+@export var stats:GunStats
 
-@export var damage:float = 1.0
-@export var bullet_speed:float = 1000.0
-@export var bullet_timeout:float = 2.0 ## Seconds
-@export var timeout_vary_percent:float = 0.05 ## Randomly vary the timeout by this percent
-
-@export var fire_rate :float = 1.0 ## Shots per second
 var firing_rate_timer :Timer
-
-# Whether gun is automatic or not. If true then
-# holding the shoot button will fire this weapon
-# as often as possible.
-# If false, then this weapon will only fire when
-# shoot is first pressed. Shoot must then be
-# released and pressed again before firing.
-@export var automatic:bool = true
-
-# Later in the code I cut spread in half so
-# that the spread total is spread rather
-# than plus or minus spread.
-@export_range(0, 90, 0.1, "radians_as_degrees") var spread: float = 0.0
 
 ## How many bullets to spawn simultaneously
 @export var simultaneous_shots:int = 1
@@ -57,10 +38,7 @@ var range_sqd:float
 var fire_sound_active:SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
 @export var reload_sound: SoundEffectSetting.SOUND_EFFECT_TYPE = SoundEffectSetting.SOUND_EFFECT_TYPE.NONE
 
-const INFINITE_AMMO:int = 2**30-1
-@export var magazine_size:int = INFINITE_AMMO ## Default is infinite ammo, no reload
 var current_mag:int
-@export var reload_time :float = 1.0 ## seconds
 var reload_timer:Timer
 
 # Gun visual components
@@ -90,32 +68,16 @@ func _ready() -> void:
 	# Detect when entering or exiting shields
 	shield_detector.area_entered.connect(_on_shield_entered)
 	shield_detector.area_exited.connect(_on_shield_exited)
-	# Set some non-export variables
-	set_initial_values()
 	# By default, don't run the process function
 	set_process(false)
-
-
-func set_initial_values() -> void:
-	current_mag = magazine_size
-	# Calculate bullet range
-	range_sqd = (bullet_speed*bullet_timeout)*(bullet_speed*bullet_timeout)
 
 
 # For now, just copy the stats over
 func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
 	# Copy over everything from the gun stats resource
 	# to instance variables.
-	bullet_type = gun_stats.bullet_type
-	damage = gun_stats.damage
-	bullet_speed = gun_stats.bullet_speed
-	bullet_timeout = gun_stats.bullet_timeout
-	timeout_vary_percent = gun_stats.timeout_vary_percent
-	fire_rate = gun_stats.fire_rate
-	magazine_size = gun_stats.magazine_size
-	reload_time = gun_stats.reload_time
-	automatic = gun_stats.automatic
-	spread = gun_stats.spread
+	stats = gun_stats.create_instance()
+	# TODO LEFT OFF HERE
 	simultaneous_shots = gun_stats.simultaneous_shots
 	fire_sound = gun_stats.fire_sound
 	reload_sound = gun_stats.reload_sound
@@ -139,7 +101,7 @@ func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
 		gun_model.position = gun_stats.model_adjust
 	# If the bullets are laser guided and there is not
 	# already a ray cast attached, then attach one
-	if bullet_type == BulletSpawner.BULLET_TYPE.LASER_GUIDED_MISSILE and !ray:
+	if stats.bullet_type == BulletSpawner.BULLET_TYPE.LASER_GUIDED_MISSILE and !ray:
 		ray = RayCast3D.new()
 		ray.enabled = false
 		# The -10000 on the next line is a magic number,
@@ -152,8 +114,9 @@ func setup_from_resource(gun_stats:GunStats, is_player:bool) -> void:
 					Global.HITBOX_COLL_LAYER
 		ray.collide_with_areas = true
 		add_child(ray)
-	# What needs done afterward? like what's done in _ready, but should also be done here
-	set_initial_values()
+	current_mag = stats.magazine_size
+	# Calculate bullet range
+	range_sqd = stats.bullet_speed*stats.bullet_timeout * stats.bullet_speed*stats.bullet_timeout
 
 
 # This function should only run if there is a player-owned
@@ -200,14 +163,14 @@ func shoot(shootDat:ShootData) -> void:
 # is the inverse of that.
 func restart_timer() -> void:
 	if firing_rate_timer:
-		firing_rate_timer.start(1.0/fire_rate)
+		firing_rate_timer.start(1.0/stats.fire_rate)
 
 
 func shoot_actual() -> void:
 	var b:Projectile
 	for i:int in range(simultaneous_shots):
 		# Create and fire bullet(s)
-		b = BulletSpawner.new_bullet(bullet_type)
+		b = BulletSpawner.new_bullet(stats.bullet_type)
 		# Add to team group
 		Global.add_to_team_group(b, ally_team)
 		# Pass the bullet the data about the shooter,
@@ -216,7 +179,7 @@ func shoot_actual() -> void:
 		# Announce projectile fired
 		fired_projectile.emit(b)
 	# Spend bullets unless they are supposed to be infinite
-	if magazine_size != INFINITE_AMMO:
+	if stats.magazine_size != stats.INFINITE_AMMO:
 		current_mag -= simultaneous_shots
 		# Begin reload
 		if current_mag <= 0:
@@ -227,7 +190,7 @@ func shoot_actual() -> void:
 # different weapon
 func deactivate() -> void:
 	# Reload if at anything less than a full mag
-	if current_mag < magazine_size:
+	if stats and current_mag < stats.magazine_size:
 		reload()
 	#visible = false
 	set_process(false)
@@ -254,11 +217,11 @@ func activate() -> void:
 
 
 func _on_reload_timer_timeout() -> void:
-	current_mag = magazine_size
+	current_mag = stats.magazine_size
 
 
 func reload() -> void:
-	reload_timer.start(reload_time)
+	reload_timer.start(stats.reload_time)
 	if reload_sound != SoundEffectSetting.SOUND_EFFECT_TYPE.NONE:
 		AudioManager.play_remote_transform(reload_sound, self)
 
@@ -267,3 +230,9 @@ func _on_shield_entered(area: Area3D) -> void:
 	collision_exceptions.push_back(area)
 func _on_shield_exited(area: Area3D) -> void:
 	collision_exceptions.erase(area)
+
+func is_auto() -> bool:
+	return stats.automatic
+
+func get_bullet_speed() -> float:
+	return stats.bullet_speed

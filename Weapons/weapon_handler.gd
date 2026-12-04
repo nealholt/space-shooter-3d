@@ -1,11 +1,9 @@
-extends Node3D
-class_name WeaponHandler
+class_name WeaponHandler extends Node3D
 
 # Source
 # https://www.udemy.com/course/complete-godot-3d/learn/lecture/41204698#questions
 
 var index :int = -1
-
 var current_weapon: Gun
 
 
@@ -35,3 +33,7 @@ func equip(active_weapon:Node3D) -> void:
 func change_weapon() -> void:
 	index = wrapi(index+1, 0, get_child_count())
 	equip(get_child(index))
+
+
+func get_bullet_speed() -> float:
+	return current_weapon.get_bullet_speed()

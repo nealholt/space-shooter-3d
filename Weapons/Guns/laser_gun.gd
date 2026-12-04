@@ -53,7 +53,6 @@ func _ready() -> void:
 	beam_mesh.mesh.bottom_radius = 0.0
 	beam_particles.process_material.scale_min = 0.0
 	end_particles.process_material.scale_min = 0.0
-	damage = 0.0
 	
 	if !ray:
 		printerr('This gun requires an attached RayCast3D child that is connect to the ray export variable.')
@@ -143,7 +142,7 @@ func deal_damage(delta:float) -> void:
 		data.collision_pos = ray.get_collision_point()
 		data.collision_surf_norm = ray.get_collision_normal()
 		#print("dealing damage %f" % (damage*delta))
-		data.damage = damage*delta
+		data.damage = stats.damage*delta
 		collider.damage(data)
 
 
@@ -177,7 +176,7 @@ func beam_on(time:float) -> void:
 	# commands to execute in parallel. In sequence is
 	# the default.
 	tween.set_parallel(true)
-	tween.tween_property(self, "damage", damage_max, actual_time)
+	tween.tween_property(self.stats, "damage", damage_max, actual_time)
 	tween.tween_property(self, "progress_time", time, actual_time)
 	tween.tween_property(beam_mesh.mesh, "top_radius", beam_radius, actual_time)
 	tween.tween_property(beam_mesh.mesh, "bottom_radius", beam_radius, actual_time)
@@ -215,7 +214,7 @@ func beam_off(time:float) -> void:
 	# commands to execute in parallel. In sequence is
 	# the default.
 	tween.set_parallel(true)
-	tween.tween_property(self, "damage", 0.0, actual_time)
+	tween.tween_property(self.stats, "damage", 0.0, actual_time)
 	tween.tween_property(self, "progress_time", time, actual_time)
 	tween.tween_property(beam_mesh.mesh, "top_radius", 0.0, actual_time)
 	tween.tween_property(beam_mesh.mesh, "bottom_radius", 0.0, actual_time)
