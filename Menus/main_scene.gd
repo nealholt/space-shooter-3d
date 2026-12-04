@@ -32,7 +32,7 @@ func _ready() -> void:
 	# use arrow keys and enter to nabigate the menus.
 	# After completing a level, you might want to default
 	# the next level to be in focus.
-	$Menu/HBoxContainer/SceneOptions/Load1Balloons.grab_focus()
+	$Menu/HBoxContainer/SceneOptions/LoadBalloons.grab_focus()
 	# Set display to fullscreen. When I tried to set
 	# fullscreen as the default in project settings,
 	# the toggle button was broken, but this way it works.
@@ -84,7 +84,7 @@ func to_main_menu() -> void:
 	# use arrow keys and enter to navigate the menus.
 	# After completing a level, you might want to default
 	# the next level to be in focus.
-	$Menu/HBoxContainer/SceneOptions/Load1Balloons.grab_focus()
+	$Menu/HBoxContainer/SceneOptions/LoadBalloons.grab_focus()
 
 
 func retry_current_level() -> void:
@@ -134,46 +134,6 @@ func load_level(level_name:String) -> void:
 	menu.visible = false
 	hud.visible = true
 	InputManager.im.refresh()
-
-func _on_load_1_pressed() -> void:
-	load_level("Level01Balloons/level1")
-
-func _on_load_12_race_course_pressed() -> void:
-	load_level("Level12RaceCourse/race_course")
-
-func _on_load_03_finite_furball_pressed() -> void:
-	load_level("Level03FiniteFurball/finite_furball")
-
-
-func _on_load_2_pressed() -> void:
-	load_level("Level02ShootingGallery/level2")
-
-func _on_load_3_pressed() -> void:
-	load_level("Level03OneVsFive/level3")
-
-func _on_load_4_pressed() -> void:
-	load_level("Level04CapitalShipBattle/level04")
-
-func _on_load_6_pressed() -> void:
-	load_level("Level06TurretTest/TurretTesting")
-
-func _on_load_7_pressed() -> void:
-	load_level("Level07CapitalShipTest/capital_ship_test")
-
-func _on_load_8_near_miss_sound_pressed() -> void:
-	load_level("Level08NearMiss/near_miss_testing")
-
-func _on_load_9_shield_pressed() -> void:
-	load_level("Level09ShieldTest/shield_experiments")
-
-func _on_load_10_asteroids_pressed() -> void:
-	load_level("Level10Asteroids/AsteroidField")
-
-func _on_load_11_space_station_defense_pressed() -> void:
-	load_level("Level11SpaceStation/EverythingLevel")
-
-func _on_load_13_collision_avoid_pressed() -> void:
-	load_level("Level13CollisionAvoid/CollisionAvoidTest")
 
 
 # Under Project Settings -> Display -> Window

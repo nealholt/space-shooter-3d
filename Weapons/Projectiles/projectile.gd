@@ -62,6 +62,7 @@ var wrap_up_timer:Timer
 # Flag for whether this projectile automatically finds a target
 @export var autotarget:bool = false
 # Constant roll looks pretty on projectiles with contrails.
+# Unfortunately, this WILL screw up seeking projectiles.
 @export var roll_amount:float = 0.0
 # I thought that a little pitch might
 # cause a corkscrew pattern, but it doesn't

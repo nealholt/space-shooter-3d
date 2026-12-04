@@ -120,7 +120,9 @@ func _get_seeking_contrail(bt:BULLET_TYPE) -> Projectile:
 	projectile.sparks = VisualEffectSetting.VISUAL_EFFECT_TYPE.NO_EFFECT
 	projectile.shieldSparks = VisualEffectSetting.VISUAL_EFFECT_TYPE.NO_EFFECT
 	projectile.autotarget = true
-	projectile.roll_amount = 10.0
+	# Previously roll was set to 10, but it screws up seeking
+	# projectiles so I set it back to zero.
+	projectile.roll_amount = 0.0
 	projectile.does_ricochet = false
 	return projectile
 
