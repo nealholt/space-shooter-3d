@@ -68,7 +68,6 @@ func new_bullet(bt:BULLET_TYPE) -> Projectile:
 			projectile.steer_strength = 5 * PI
 			projectile.speed = 700.0
 			projectile.autotarget = false
-			projectile.roll_amount = 0.0
 		_: # Default / Otherwise
 			push_error('Unrecognized bullet type ',bt)
 	projectile.bullet_type = BULLET_TYPE.keys()[bt]
@@ -120,9 +119,6 @@ func _get_seeking_contrail(bt:BULLET_TYPE) -> Projectile:
 	projectile.sparks = VisualEffectSetting.VISUAL_EFFECT_TYPE.NO_EFFECT
 	projectile.shieldSparks = VisualEffectSetting.VISUAL_EFFECT_TYPE.NO_EFFECT
 	projectile.autotarget = true
-	# Previously roll was set to 10, but it screws up seeking
-	# projectiles so I set it back to zero.
-	projectile.roll_amount = 0.0
 	projectile.does_ricochet = false
 	return projectile
 

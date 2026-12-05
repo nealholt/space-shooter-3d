@@ -36,17 +36,47 @@ func spawn_wave(wave:Array[ShipSpawnResource], delay:float) -> void:
 
 # Override parent class function
 func check_win_loss(dead_thing:Ship) -> void:
-	# If a friendly died, check for level lost
+	# Some of the following is duplicated from the overriden 
+	# parent function, but at present there's no other way
+	# to die and still win, but I want this level to give
+	# stars and a "win" if you die after completing a wave or two
+	
+	# If there is no end screen, return.
+	# There's nothing to do here.
+	if !end_screen: return
+	# If the player died...
+	if Ship.player == dead_thing:
+		# Update elapsed time
+		end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
+		# Victory if played completed at least one wave
+		match current_wave:
+			1:
+				end_screen.defeat()
+			2:
+				end_screen.victory([true, false, false])
+			3:
+				end_screen.victory([true, true, false])
+		# Prevent reactivation of end_screen.
+		EventsBus.ship_died.disconnect(check_win_loss)
+	# Otherwise, something other than the player died.
+	
+	# If a friendly died, stop early
 	if dead_thing.ally_team != enemy_team.team:
-		super.check_win_loss(dead_thing)
 		return
 	# Otherwise an enemy died.
 	
-	# Stop early if more enemies remain. 
+	# Stop early if more enemy ships remain. 
 	# This function will trigger when last enemy dies, but they
 	# won't have despawned yet, that's why it's 1 < instead of
 	# zero. The last enemy must be the one that just died.
-	if 1 < enemy_team.get_child_count(): return
+	# You CANNOT just check
+	#if 1 < enemy_team.get_child_count(): return
+	# because projectiles are parented to the enemy_team node
+	var enemy_count:int = 0
+	for n:Node in enemy_team.get_children():
+		if n is Ship:
+			enemy_count += 1
+	if 1 < enemy_count: return
 	
 	# Advance to next wave if all enemies cleared.
 	current_wave += 1
@@ -61,9 +91,14 @@ func check_win_loss(dead_thing:Ship) -> void:
 		if timer.is_stopped():
 			timer.start()
 	
-	# Only check win loss if waves 1,2, and 3 have been completed
+	# Victory!
 	elif 3 < current_wave:
-		super.check_win_loss(dead_thing)
+		# Update elapsed time
+		end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
+		# Display victory with 3/3
+		end_screen.victory([true, true, true])
+		# Prevent reactivation of end_screen.
+		EventsBus.ship_died.disconnect(check_win_loss)
 
 
 # Spawn recurring waves during wave 3
@@ -85,3 +120,11 @@ func adjust_wave_and_spawn(
 		w.pos += Ship.player.global_position + wave_offset
 		w.direction = -wave_offset
 	spawn_wave.call_deferred(wave, time_to_wave)
+
+
+# Override parent class function
+func get_level_description() -> String:
+	return 'Fight through a wave of enemies to win.\n'+\
+	'3 waves for 3 ships.\n'+\
+	'2 waves for 2 ships.\n'+\
+	'1 wave for 1 ship.'
