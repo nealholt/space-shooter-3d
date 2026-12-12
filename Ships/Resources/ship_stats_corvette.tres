@@ -5,13 +5,12 @@
 [ext_resource type="Resource" uid="uid://c3nsko2en7767" path="res://Weapons/Guns/Resources/ShotgunMKI.tres" id="2_ija12"]
 [ext_resource type="Resource" uid="uid://coa1jlc52fxuo" path="res://Weapons/Guns/Resources/BlasterMKI.tres" id="2_iqula"]
 [ext_resource type="Resource" uid="uid://cwbihjofcpss8" path="res://Weapons/Guns/Resources/MissileStandardMKI.tres" id="8_v432y"]
-[ext_resource type="Resource" uid="uid://gwub0qd7dpfg" path="res://Weapons/Guns/Resources/TestBlaster.tres" id="9_4rfpq"]
 
 [resource]
 script = ExtResource("1_ktj8y")
-max_health = 150.0
+max_health = 40.0
 target_reticle_text = "Corvette"
-guns = Array[ExtResource("1_b4dh5")]([ExtResource("2_iqula"), ExtResource("2_ija12"), ExtResource("9_4rfpq")])
+guns = Array[ExtResource("1_b4dh5")]([ExtResource("2_iqula"), ExtResource("2_ija12")])
 missile_launcher = ExtResource("8_v432y")
 countermeasure = 1
 metadata/_custom_type_script = "uid://llcl4ev3hi63"

@@ -1,6 +1,6 @@
 extends Node
 
-enum SHIP_TYPE {FIGHTER, CORVETTE, CAPSHIP_FRIGATE}
+enum SHIP_TYPE {FIGHTER, CORVETTE, DESTROYER, CAPSHIP_FRIGATE, CARRIER}
 
 # According to this: https://forum.godotengine.org/t/parse-error-referenced-non-existent-resource/95356/5
 # "you shouldn’t use preload in autoload script because there will
@@ -10,7 +10,10 @@ enum SHIP_TYPE {FIGHTER, CORVETTE, CAPSHIP_FRIGATE}
 # and it can be caused by circular references.
 var FIGHTER_SCENE:PackedScene = load("res://Ships/fighter.tscn")
 var CORVETTE_SCENE:PackedScene = load("res://Ships/corvette.tscn")
+var DESTROYER_SCENE:PackedScene = load("res://Ships/destroyer.tscn")
 var CAPSHIP_FRIGATE_SCENE:PackedScene = load("res://Ships/capital_ship_frigate.tscn")
+var CARRIER_SCENE:PackedScene = load("res://Ships/carrier.tscn")
+
 var NPC_CONTROLLER_SCENE:PackedScene = load("res://Controllers/npc_controller.tscn")
 
 
@@ -32,11 +35,21 @@ func new_npc_fighter(ship_spawn_res:ShipSpawnResource) -> Ship:
 			f.stats = load("res://Ships/Resources/ship_stats_corvette.tres")
 			movement_stats = load("res://Controllers/Resources/controller_stats_fighter.tres")
 			shield_scale = 30.0
+		SHIP_TYPE.DESTROYER:
+			f = DESTROYER_SCENE.instantiate()
+			f.stats = load("res://Ships/Resources/ship_stats_destroyer.tres")
+			movement_stats = load("res://Controllers/Resources/controller_stats_capship_above.tres")
+			shield_scale = 100.0
 		SHIP_TYPE.CAPSHIP_FRIGATE:
 			f = CAPSHIP_FRIGATE_SCENE.instantiate()
 			f.stats = load("res://Ships/Resources/ship_stats_capitalshipfrigate.tres")
 			movement_stats = load("res://Controllers/Resources/controller_stats_capship_forward.tres")
 			shield_scale = 350.0
+		SHIP_TYPE.CARRIER:
+			f = CARRIER_SCENE.instantiate()
+			f.stats = load("res://Ships/Resources/ship_stats_carrier.tres")
+			movement_stats = load("res://Controllers/Resources/controller_stats_capship_carrier.tres")
+			shield_scale = 500.0
 		_: # Default / Otherwise
 			push_error('Unrecognized ship type ',ship_spawn_res.ship_type)
 	

@@ -72,7 +72,12 @@ text = "Time Trials"
 [node name="LoadFiniteFurball" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=1632438253]
 layout_mode = 2
 theme = ExtResource("3_iacmt")
-text = "Furball Wave Survival"
+text = "Furball: 3 Waves"
+
+[node name="LoadInfinite" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=1876227586]
+layout_mode = 2
+theme = ExtResource("3_iacmt")
+text = "Infinite Wave Survival"
 
 [node name="TestsLabel" type="Label" parent="Menu/HBoxContainer/SceneOptions" unique_id=418423955]
 layout_mode = 2
@@ -83,11 +88,6 @@ text = "Tests:"
 layout_mode = 2
 theme = ExtResource("3_iacmt")
 text = "Test: Shipyard"
-
-[node name="Load1v5" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=1876227586]
-layout_mode = 2
-theme = ExtResource("3_iacmt")
-text = "Level: 1 vs 5"
 
 [node name="LoadCapitalShipBattle" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=545137720]
 layout_mode = 2
@@ -595,8 +595,8 @@ progress_label_pre_text = "Loading: "
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadBalloons" to="." method="load_level" binds= ["Level01Balloons/level1"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadRaceCourse" to="." method="load_level" binds= ["Level12RaceCourse/race_course"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadFiniteFurball" to="." method="load_level" binds= ["Level03FiniteFurball/finite_furball"]]
+[connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadInfinite" to="." method="load_level" binds= ["Level03OneVsFive/level3"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadShootingGallery" to="." method="load_level" binds= ["Level02ShootingGallery/level2"]]
-[connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/Load1v5" to="." method="load_level" binds= ["Level03OneVsFive/level3"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadCapitalShipBattle" to="." method="load_level" binds= ["Level04CapitalShipBattle/level04"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadTurretTest" to="." method="load_level" binds= ["Level06TurretTest/TurretTesting"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadCapitalShipTest" to="." method="load_level" binds= ["Level07CapitalShipTest/capital_ship_test"]]

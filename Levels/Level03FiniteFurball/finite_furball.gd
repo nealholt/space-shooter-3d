@@ -48,7 +48,7 @@ func check_win_loss(dead_thing:Ship) -> void:
 	if Ship.player == dead_thing:
 		# Update elapsed time
 		end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
-		# Victory if played completed at least one wave
+		# Victory if player completed at least one wave
 		match current_wave:
 			1:
 				end_screen.defeat()
