@@ -5,6 +5,9 @@ extends Level
 # -wave 2: 1 destroyer
 # -wave 3: fighters + destroyers in a 2/1 ratio
 # -wave n: same as wave n-3 but x3
+# -every even numbered set of 3 (after wave 0) has half
+#  as many ships but with shields
+# -Every 8th wave is a carrier
 
 @onready var enemy_team: TeamSetup = $RedTeam
 
@@ -47,7 +50,10 @@ func spawn() -> void:
 	
 	# Every 8th wave is a carrier battle
 	if (current_wave % 8) == 0:
+		wave = construct_wave(multiplier, ShipSpawner.SHIP_TYPE.CARRIER, Vector3.ZERO, use_shields)
 		print('carrier battle')
+		spawn_wave(wave, SPAWN_DELAY)
+	
 	# Spawn fighters, destroyers, or a combination
 	match (current_wave % 3):
 		1:
@@ -79,7 +85,8 @@ func construct_wave(
 	# Spawn in the ships in a cube formation so they don't appear
 	# on top of each other
 	# TODO the "magic number" 100 for the width will have to be
-	# a calculated value at some point
+	# a calculated value at some point. This is NOT sufficient
+	# for carriers, and probably too close for destroyers.
 	var pos:Array[Vector3] = get_cube_positions(count, 100)
 	# Populate wave array
 	for i:int in count:

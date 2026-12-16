@@ -36,13 +36,14 @@ var lock_angle:float = 45.0 # degrees
 # Gun to fire when launch is triggered
 var missile_launcher:Gun
 
-@export var missile_range:float = 2000.0 ## Range within which missile lock can be acquired.
+@export var missile_range:float = 4000.0 ## Range within which missile lock can be acquired.
 # Calculated from missile_range
 var missile_range_sqd:float ## Squared range within which missile lock can be acquired
  # Minimum missile range. This is only used by NPCs.
 # I added this so NPCs don't smack the player in the face
 # with a missile at the very last moment.
-var missile_range_min_sqd:float = 200.0 * 200.0
+@export var missile_range_min:float = 1000.0
+var missile_range_min_sqd:float
 # Can achieve and maintain missile lock if target is within plus of minus of this angle from center.
 @export_range(0, 90, 0.1, "radians_as_degrees") var missile_lock_max_angle: float = deg_to_rad(35.0)
 
@@ -100,7 +101,8 @@ var my_parent:Ship
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	missile_range_sqd = missile_range*missile_range
+	missile_range_sqd = missile_range * missile_range
+	missile_range_min_sqd = missile_range_min * missile_range_min
 	acquiring.hide()
 	lock_offset = lock.size/2.0
 	lock.hide()
