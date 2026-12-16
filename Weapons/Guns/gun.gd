@@ -19,17 +19,17 @@ signal fired_projectile(p:Projectile)
 @export var stats:GunStats
 
 # Gun visual components
-@export var gun_model : GunModel
-@export var muzzle_flash : MuzzleFlash
+var gun_model : GunModel
+var muzzle_flash : MuzzleFlash
 
 # Only guns that actually use a raycast3d should
 # have a ray, such as guns that fire laser guided
 # munitions.
-@export var ray : RayCast3D
+var ray : RayCast3D
 # Reticle, if any, to use for this gun. This should ONLY
 # be attached as a child of the gun on player-controlled
 # ships.
-@export var reticle : TextureRect
+var reticle : TextureRect
 
 var firing_rate_timer :Timer
 

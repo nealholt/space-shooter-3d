@@ -25,6 +25,8 @@
 [ext_resource type="Resource" uid="uid://cr3el53op1x8m" path="res://Weapons/Guns/Resources/LaserBeamMKI.tres" id="20_t3dko"]
 [ext_resource type="Resource" uid="uid://cxq6gnsb6xqel" path="res://Weapons/Guns/Resources/AutoSeekerMKI.tres" id="21_le74m"]
 [ext_resource type="Resource" uid="uid://c6ie208dfiyb6" path="res://Weapons/Guns/Resources/LaserGuidedMissileMKI.tres" id="22_mqw0e"]
+[ext_resource type="PackedScene" uid="uid://b5exo1u3hem8p" path="res://Weapons/Guns/gun.tscn" id="26_tisya"]
+[ext_resource type="Script" uid="uid://ca2712x8w66sq" path="res://Levels/Level02ShootingGallery/TestGun.gd" id="27_t3dko"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1bvmw"]
 panorama = ExtResource("1_qb1ff")
@@ -67,6 +69,21 @@ script = ExtResource("14_1bvmw")
 impulse = 0.0
 friction_std = 0.8
 metadata/_custom_type_script = "uid://c4rebesbspn8"
+
+[sub_resource type="BoxMesh" id="BoxMesh_5feyy"]
+size = Vector3(10, 10, 10)
+
+[sub_resource type="Resource" id="Resource_pf1fj"]
+script = ExtResource("13_34l5u")
+name = "Blaster MkII"
+bullet_type = 7
+bullet_speed = 600.0
+bullet_timeout = 3.0
+fire_rate = 16.0
+magazine_size = 9999
+fire_sound = 0
+reload_sound = 1
+metadata/_custom_type_script = "uid://bflupvkh65uf"
 
 [node name="Node" type="Node3D" unique_id=875617678]
 script = ExtResource("1_gxevk")
@@ -216,3 +233,19 @@ transform = Transform3D(29.974916, 1.1795893, 0.33630294, -1.1807598, 29.976597,
 
 [node name="PlayerMovementV4" parent="BlueTeam/Corvette" unique_id=396859238 instance=ExtResource("13_qb1ff")]
 stats = SubResource("Resource_3xvk7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1960271743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.39615, 73.09789, 316.39063)
+mesh = SubResource("BoxMesh_5feyy")
+
+[node name="Gun" parent="MeshInstance3D" unique_id=1609728349 instance=ExtResource("26_tisya")]
+stats = SubResource("Resource_pf1fj")
+
+[node name="Node" type="Node" parent="MeshInstance3D/Gun" unique_id=2105172306]
+script = ExtResource("27_t3dko")
+
+[node name="Timer" type="Timer" parent="MeshInstance3D/Gun/Node" unique_id=1192398707]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="MeshInstance3D/Gun/Node/Timer" to="MeshInstance3D/Gun/Node" method="_on_timer_timeout"]

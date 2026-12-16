@@ -4,6 +4,7 @@ extends Level
 # -wave 1: 1 fighter
 # -wave 2: 1 destroyer
 # -wave 3: fighters + destroyers in a 2/1 ratio
+# -wave n: same as wave n-3 but x3
 
 @onready var enemy_team: TeamSetup = $RedTeam
 
@@ -28,6 +29,16 @@ func spawn() -> void:
 	# of 1. So, this should go:
 	# 1, 1, 1, 3, 3, 3, 6, 6, 6, and so on
 	var multiplier:int = max(int(current_wave/3.0)*3, 1)
+	#print('Test multiplier START')
+	#for test_current_wave:int in 30:
+		#print(max(int(test_current_wave/3.0)*3, 1))
+	#print('Test multiplier END')
+	
+	# Every even numbered set of 3 (after wave 0) has half
+	# as many ships but with shields
+	var use_shields:bool = (multiplier % 2)==0
+	if use_shields:
+		multiplier = int(multiplier / 2.0)
 	
 	# Increment current wave
 	current_wave += 1
@@ -40,19 +51,19 @@ func spawn() -> void:
 	# Spawn fighters, destroyers, or a combination
 	match (current_wave % 3):
 		1:
-			print('fighters')
-			wave = construct_wave(multiplier, ShipSpawner.SHIP_TYPE.FIGHTER)
+			print('fighters + shields ',use_shields)
+			wave = construct_wave(multiplier, ShipSpawner.SHIP_TYPE.FIGHTER, Vector3.ZERO, use_shields)
 		2:
-			print('destroyers')
-			wave = construct_wave(multiplier, ShipSpawner.SHIP_TYPE.DESTROYER)
+			print('destroyers + shields ',use_shields)
+			wave = construct_wave(multiplier, ShipSpawner.SHIP_TYPE.DESTROYER, Vector3.ZERO, use_shields)
 		0:
-			print('fighters and destroyers')
-			wave = construct_wave(multiplier*2, ShipSpawner.SHIP_TYPE.FIGHTER)
+			print('fighters and destroyers + shields ',use_shields)
+			wave = construct_wave(multiplier*2, ShipSpawner.SHIP_TYPE.FIGHTER, Vector3.ZERO, use_shields)
 			# TODO Should calculate this offset so the two ship types
 			# don't spawn on top of each other. OR come up with a system
 			# for the ships to spawn in on the same grid.
 			var offset:Vector3 = Vector3(0,0,1500)
-			wave.append_array(construct_wave(multiplier, ShipSpawner.SHIP_TYPE.DESTROYER, offset))
+			wave.append_array(construct_wave(multiplier, ShipSpawner.SHIP_TYPE.DESTROYER, offset, use_shields))
 	# Spawn
 	spawn_wave(wave, SPAWN_DELAY)
 
@@ -60,7 +71,8 @@ func spawn() -> void:
 func construct_wave(
 	count:int,
 	typ:ShipSpawner.SHIP_TYPE,
-	offset:Vector3=Vector3.ZERO
+	offset:Vector3=Vector3.ZERO,
+	use_shields:bool=false
 ) -> Array[ShipSpawnResource]:
 	var wave:Array[ShipSpawnResource] = []
 	var res:ShipSpawnResource
@@ -76,8 +88,8 @@ func construct_wave(
 		res.ship_type = typ
 		# Always just put the wave ahead of the player, but spread
 		# out the ships so they don't warp in on top of each other
-		res.pos = Ship.player.global_position + Vector3(0,0,-1500) + offset + pos[i]
-		res.with_shield = false
+		res.pos = Ship.player.global_position + Ship.player.transform.basis.z * -1500.0 + offset + pos[i]
+		res.with_shield = use_shields
 		wave.push_back(res)
 	return wave
 
