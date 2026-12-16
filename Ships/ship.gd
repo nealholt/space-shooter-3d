@@ -306,6 +306,10 @@ func damage(dat:ShootData) -> void:
 	display_damage(dat, health_percent_pre, health_percent_post)
 
 
+func is_dead() -> bool:
+	return health_component.is_dead()
+
+
 # The following function would be better as a component that gets
 # attached only to capital ships and preloads the damage efects
 # scene, but for now it works fine as a proof of concept.

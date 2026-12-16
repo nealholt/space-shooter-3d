@@ -94,6 +94,19 @@ func check_win_loss(dead_thing:Ship) -> void:
 			EventsBus.ship_died.disconnect(check_win_loss)
 
 
+# Spawn in a wave of ships.
+# delay_rand_percent is random percent that delay will be decreased.
+# For instance, at 0.2 delay will be between 80% and 100% of its
+# given value.
+func spawn_wave(
+	wave:Array[ShipSpawnResource],
+	delay:float,
+	delay_rand_percent:float = 0.2
+) -> void:
+	for w:ShipSpawnResource in wave:
+		WarpIn.new_warpin(w, self, delay, delay_rand_percent)
+
+
 func center_the_mouse() -> void:
 	var center_screen :Vector2 = Vector2(get_viewport().size) / 2.0
 	get_viewport().warp_mouse(center_screen)

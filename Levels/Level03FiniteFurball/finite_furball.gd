@@ -28,12 +28,6 @@ func _ready() -> void:
 	spawn_wave.call_deferred(wave1, time_to_wave1)
 
 
-func spawn_wave(wave:Array[ShipSpawnResource], delay:float) -> void:
-	for w:ShipSpawnResource in wave:
-		# 0.2 is random percent that delay will be decreased
-		WarpIn.new_warpin(w, self, delay, 0.2)
-
-
 # Override parent class function
 func check_win_loss(dead_thing:Ship) -> void:
 	# Some of the following is duplicated from the overriden 
@@ -66,19 +60,8 @@ func check_win_loss(dead_thing:Ship) -> void:
 	# Otherwise an enemy died.
 	
 	# Stop early if more enemy ships remain. 
-	# This function will trigger when last enemy dies, but they
-	# won't have despawned yet, that's why it's 1 < instead of
-	# zero. The last enemy must be the one that just died.
-	# You CANNOT just check
-	#if 1 < enemy_team.get_child_count(): return
-	# because projectiles are parented to the enemy_team node
-	var enemy_count:int = 0
-	for n:Node in enemy_team.get_children():
-		if n is Ship:
-			enemy_count += 1
-	if 1 < enemy_count: return
-	
-	# Advance to next wave if all enemies cleared.
+	if enemy_team.any_ships_remain(): return
+	# Otherwise advance to next wave
 	current_wave += 1
 	
 	if 2 == current_wave:

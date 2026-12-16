@@ -74,7 +74,7 @@ metadata/_custom_type_script = "uid://brtcagxxyp2up"
 
 [sub_resource type="Resource" id="Resource_shrol"]
 script = ExtResource("2_efo7r")
-ship_type = 2
+ship_type = 3
 with_shield = true
 metadata/_custom_type_script = "uid://brtcagxxyp2up"
 

@@ -69,3 +69,24 @@ func set_team_properties(parent_node:Node3D) -> void:
 		
 		if child is Contrail:
 			child._startColor = color
+
+
+# Returns count of non-dead ships under this team node.
+# You CANNOT just check
+#if 0 < get_child_count(): return
+# because projectiles are parented to the enemy_team node
+# and ships might be dead but going through their death
+# animation.
+func get_ship_count() -> int:
+	var count:int = 0
+	for n:Node in get_children():
+		if n is Ship and !(n as Ship).is_dead():
+			count += 1
+	return count
+
+# This is just an efficient alternative to get_ship_count
+func any_ships_remain() -> bool:
+	for n:Node in get_children():
+		if n is Ship and !(n as Ship).is_dead():
+			return true
+	return false
