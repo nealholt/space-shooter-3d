@@ -12,7 +12,6 @@ const SHIELD_COLL_LAYER:int = 8
 const HITBOX_COLL_LAYER:int = 16
 const EVERYTHING_COLL_LAYER:int = 1+2+4+8+16
 
-var current_camera : Camera3D
 # For now I'm globally turning off the hud when in
 # camera views other than first person.
 var targeting_hud_on : bool = true
@@ -397,6 +396,7 @@ func set_reticle(reticle:TextureRect, position:Vector3) -> bool:
 	if !targeting_hud_on:
 		reticle.hide()
 		return false
+	var current_camera:Camera3D = get_viewport().get_camera_3d()
 	# If the camera can see the target reticle Node3D...
 	if current_camera.is_position_in_frustum(position):
 		# Get position to put the reticle

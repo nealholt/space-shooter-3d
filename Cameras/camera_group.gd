@@ -309,7 +309,6 @@ func switch_cameras(cs:CameraState = CameraState.FIRSTPERSON) -> void:
 			current_camera = third_person_camera
 			Global.targeting_hud_on = true
 	current_camera.activate_camera.call()
-	Global.current_camera = current_camera
 	switching_cameras.emit(state)
 
 

@@ -25,7 +25,6 @@ func _ready() -> void:
 # reference, and turn on the near miss detector.
 func standard_activation() -> void:
 	make_current()
-	Global.current_camera = self
 	turn_on_near_miss()
 
 # Most cameras require no update

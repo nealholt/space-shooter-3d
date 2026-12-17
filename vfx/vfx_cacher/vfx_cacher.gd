@@ -37,7 +37,6 @@ func _ready() -> void:
 	
 	# General housekeeping that every level is expected
 	# to perform upon instantiation:
-	Global.current_camera = camera
 	# Create a ray on demand and attach it as a child
 	RayOnDemand.new_ray(self)
 	# This next bit doesn't work because there's no world

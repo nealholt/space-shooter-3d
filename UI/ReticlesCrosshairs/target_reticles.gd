@@ -105,23 +105,25 @@ func _process(_delta:float) -> void:
 	# A significant chunk of the following is redundant with
 	# code in the Global.set_reticle function.
 	
+	var current_camera:Camera3D = get_viewport().get_camera_3d()
+	
 	# If the hud is off, hide the panel and return
 	if !Global.targeting_hud_on:
 		dynamic_panel.visible = false
 		return
 	# Try to put reticle on screen
-	if Global.current_camera.is_position_in_frustum(global_position):
+	if current_camera.is_position_in_frustum(global_position):
 		# If camera does not have line of sight on the object
 		# with the reticle, then abort.
 		# Without the is_instance_valid check there can be an error
 		# when the player dies.
 		if !is_instance_valid(Ship.player):
 			return
-		var obscured:bool = !RayOnDemand.me.line_is_clear_plus(global_position, Global.current_camera.global_position, Ship.player)
+		var obscured:bool = !RayOnDemand.me.line_is_clear_plus(global_position, current_camera.global_position, Ship.player)
 		if obscured:
 			return
 		# Get position to put the reticle
-		var reticle_position:Vector2 = Global.current_camera.unproject_position(global_position)
+		var reticle_position:Vector2 = current_camera.unproject_position(global_position)
 		var reticle_to_use:Node2D
 		# If targeted and the player is valid
 		# then show target reticle and label.
@@ -136,7 +138,7 @@ func _process(_delta:float) -> void:
 			dynamic_panel.set_start_position(reticle_position, str(int(dist))+' m')
 		# If distance to camera is greater than the cutoff,
 		# swap to the distant reticle variant
-		elif distance_cutoff_sqd < global_position.distance_squared_to(Global.current_camera.global_position):
+		elif distance_cutoff_sqd < global_position.distance_squared_to(current_camera.global_position):
 			reticle_to_use = distant_reticle
 		else:
 			reticle_to_use = target_reticle
@@ -144,7 +146,7 @@ func _process(_delta:float) -> void:
 		reticle_to_use.set_global_position(reticle_position)
 	# Reticle is off screen
 	elif is_targeted_by_player or always_show:
-		display_offscreen_reticle()
+		display_offscreen_reticle(current_camera)
 		dynamic_panel.visible = false
 	#else:
 	# Otherwise reticle is neither on screen nor targeted.
@@ -182,12 +184,12 @@ func set_reticle_textures(rs:ReticleSet) -> void:
 
 
 # This was moved into a function for organizational purposes
-func display_offscreen_reticle() -> void:
+func display_offscreen_reticle(camera:Camera3D) -> void:
 	offscreen_reticle.show()
 	# Calculations to keep the off screen reticle on the
 	# edge of the screen.
 	# https://www.youtube.com/watch?v=EKVYfF8oG0s&t=300s
-	var local_to_camera:Vector3 = Global.current_camera.to_local(global_position)
+	var local_to_camera:Vector3 = camera.to_local(global_position)
 	var reticle_position:Vector2 = Vector2(local_to_camera.x, -local_to_camera.y)
 	if reticle_position.abs().aspect() > max_reticle_position.aspect():
 		reticle_position *= max_reticle_position.x / abs(reticle_position.x)

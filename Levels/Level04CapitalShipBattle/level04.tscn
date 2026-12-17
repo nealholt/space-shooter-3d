@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://ccx6vy4ddn6wf" path="res://Levels/level.gd" id="1_6xial"]
 [ext_resource type="Script" uid="uid://i1dbvqbx17t" path="res://Features/TeamSetup/team_setup.gd" id="2_0liob"]
 [ext_resource type="Texture2D" uid="uid://creoqhif83mdb" path="res://Features/Skyboxes/moon_with_stars.png" id="2_ci3xu"]
-[ext_resource type="Script" uid="uid://biowcul17exqt" path="res://Cameras/minimal_camera.gd" id="3_3dyh5"]
 [ext_resource type="PackedScene" uid="uid://byb8ya6fryjw0" path="res://Ships/frigate.tscn" id="5_cn33r"]
 [ext_resource type="PackedScene" uid="uid://cjtrd5ktq5ypj" path="res://Ships/destroyer.tscn" id="6_8xsvq"]
 [ext_resource type="PackedScene" uid="uid://cruqo01kbn3ab" path="res://Attachments/Shield/shield.tscn" id="7_3dyh5"]
@@ -41,7 +40,6 @@ environment = SubResource("Environment_1pi3i")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1310133794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0, 600)
 current = true
-script = ExtResource("3_3dyh5")
 
 [node name="RedTeam" type="Node3D" parent="." unique_id=1393952693]
 script = ExtResource("2_0liob")

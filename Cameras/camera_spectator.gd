@@ -62,7 +62,6 @@ var target:Node3D
 
 
 func _ready() -> void:
-	Global.current_camera = camera
 	print('=== SPECTATOR CAMERA CONTROLS ===')
 	print('Left click / shoot to select target')
 	print('Right click / target to change camera mode')

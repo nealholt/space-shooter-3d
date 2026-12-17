@@ -186,7 +186,7 @@ func player_update(delta:float) -> void:
 	# or locked.
 	else:
 		# Get onscreen position of target
-		var target_onscreen:Vector2 = Global.current_camera.unproject_position(target.global_position)
+		var target_onscreen:Vector2 = get_viewport().get_camera_3d().unproject_position(target.global_position)
 		if seeking:
 			# Move reticle into position and, if it's
 			# close enough, acquire lock
@@ -311,7 +311,7 @@ func start_seeking() -> void:
 		return
 	# Otherwise run the code for a player,
 	# which includes audio and visuals.
-	var target_onscreen:Vector2 = Global.current_camera.unproject_position(target.global_position)
+	var target_onscreen:Vector2 = get_viewport().get_camera_3d().unproject_position(target.global_position)
 	# Position reticle
 	missile_lock.start_seeking(target_onscreen)
 	# Don't beep immediately. Don't show immediately and
