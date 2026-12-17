@@ -142,6 +142,12 @@ func _ready() -> void:
 			setup_for_player()
 		else: # This is not a player
 			setup_for_npc()
+	else:
+		print('In ship.gd there is no controller on this ship ',self)
+		print('This might have been done on purpose as in a testing')
+		print('or target practice scene. Or you might have forgotten')
+		print('to attach a controller as child of this ship AND drag')
+		print('that controller into the ship\'s export field.')
 
 
 func setup_for_player() -> void:
@@ -153,7 +159,7 @@ func setup_for_player() -> void:
 	# Connect missile cues to the player
 	MissileCues.mc.connect_to_player(player)
 	# Attach a camera group
-	var cam_group_scene:PackedScene = preload("res://Cameras/camera_group.tscn")
+	var cam_group_scene:PackedScene = load("res://Cameras/camera_group.tscn")
 	camera_group = cam_group_scene.instantiate()
 	add_child(camera_group)
 	camera_group.switching_cameras.connect(_on_camera_switch)

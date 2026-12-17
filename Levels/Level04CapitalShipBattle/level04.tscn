@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bofjsmexbmkkv"]
 
-[ext_resource type="Script" uid="uid://ccx6vy4ddn6wf" path="res://Levels/level.gd" id="1_6xial"]
+[ext_resource type="Script" uid="uid://drfglkvop4jip" path="res://Levels/Level04CapitalShipBattle/capital_ship_brawl.gd" id="1_hv5oy"]
 [ext_resource type="Script" uid="uid://i1dbvqbx17t" path="res://Features/TeamSetup/team_setup.gd" id="2_0liob"]
 [ext_resource type="Texture2D" uid="uid://creoqhif83mdb" path="res://Features/Skyboxes/moon_with_stars.png" id="2_ci3xu"]
 [ext_resource type="PackedScene" uid="uid://byb8ya6fryjw0" path="res://Ships/frigate.tscn" id="5_cn33r"]
@@ -8,7 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://cruqo01kbn3ab" path="res://Attachments/Shield/shield.tscn" id="7_3dyh5"]
 [ext_resource type="PackedScene" uid="uid://i7qxmq7hwdhc" path="res://Attachments/Shield/shield_generator.tscn" id="8_hv5oy"]
 [ext_resource type="PackedScene" uid="uid://juku72fh3dl0" path="res://Ships/fighter.tscn" id="9_n3181"]
+[ext_resource type="Resource" uid="uid://ukpbvp5m6q0l" path="res://Ships/Resources/ship_stats_player.tres" id="10_iosfm"]
 [ext_resource type="PackedScene" uid="uid://dpv3fsfu1trkj" path="res://Controllers/npc_controller.tscn" id="10_smt0k"]
+[ext_resource type="PackedScene" uid="uid://gmbtqjscbh5w" path="res://Controllers/player_movement_v_4.tscn" id="11_yivnh"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_qcl2j"]
 panorama = ExtResource("2_ci3xu")
@@ -27,7 +29,7 @@ tonemap_mode = 2
 glow_enabled = true
 
 [node name="Level04" type="Node3D" unique_id=588929815]
-script = ExtResource("1_6xial")
+script = ExtResource("1_hv5oy")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=551109885]
 transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
@@ -39,7 +41,6 @@ environment = SubResource("Environment_1pi3i")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1310133794]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150, 0, 600)
-current = true
 
 [node name="RedTeam" type="Node3D" parent="." unique_id=1393952693]
 script = ExtResource("2_0liob")
@@ -84,18 +85,21 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -620
 [node name="Destroyer8" parent="RedTeam" unique_id=1354791609 instance=ExtResource("6_8xsvq")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -641.481, 124.244, -176.586)
 
-[node name="Fighter" parent="RedTeam" unique_id=1900985089 instance=ExtResource("9_n3181")]
+[node name="Fighter" parent="RedTeam" unique_id=1900985089 node_paths=PackedStringArray("controller") instance=ExtResource("9_n3181")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -150, -29.236921, -800)
+controller = NodePath("NPCController")
 
 [node name="NPCController" parent="RedTeam/Fighter" unique_id=1852644041 instance=ExtResource("10_smt0k")]
 
-[node name="Fighter2" parent="RedTeam" unique_id=790933306 instance=ExtResource("9_n3181")]
+[node name="Fighter2" parent="RedTeam" unique_id=790933306 node_paths=PackedStringArray("controller") instance=ExtResource("9_n3181")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -56.911434, 51.03215, -800)
+controller = NodePath("NPCController")
 
 [node name="NPCController" parent="RedTeam/Fighter2" unique_id=960970959 instance=ExtResource("10_smt0k")]
 
-[node name="Fighter3" parent="RedTeam" unique_id=130298429 instance=ExtResource("9_n3181")]
+[node name="Fighter3" parent="RedTeam" unique_id=130298429 node_paths=PackedStringArray("controller") instance=ExtResource("9_n3181")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -234.72705, 9.404083, -800)
+controller = NodePath("NPCController")
 
 [node name="NPCController" parent="RedTeam/Fighter3" unique_id=1423704217 instance=ExtResource("10_smt0k")]
 
@@ -153,3 +157,10 @@ transform = Transform3D(1, -4.37114e-08, 0, 4.37114e-08, 1, 4.37114e-08, 0, -4.3
 controller = NodePath("NPCController")
 
 [node name="NPCController" parent="BlueTeam/Fighter3" unique_id=1783900652 instance=ExtResource("10_smt0k")]
+
+[node name="Player" parent="BlueTeam" unique_id=1617132733 node_paths=PackedStringArray("controller") instance=ExtResource("9_n3181")]
+transform = Transform3D(1, -4.37114e-08, 0, 4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, -140.01472, 10.699152, 943.8289)
+stats = ExtResource("10_iosfm")
+controller = NodePath("PlayerMovementV4")
+
+[node name="PlayerMovementV4" parent="BlueTeam/Player" unique_id=1908608534 instance=ExtResource("11_yivnh")]

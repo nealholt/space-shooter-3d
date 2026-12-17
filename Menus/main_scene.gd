@@ -194,6 +194,13 @@ func cache_vfx() -> void:
 	await SceneLoader.load_finished
 	level_resource = SceneLoader.get_loaded_scene()
 	level_instance = level_resource.instantiate()
+	# This level has two modes: playable and not
+	# "playable" is for when there is a player-controlled ship
+	# in the scene and not playable is for this background.
+	# This needs set before adding scene to the tree so that
+	# _ready sets up the scene properly.
+	level_instance.playable = false
+	
 	main_3d.add_child(level_instance)
 	hud.visible = false
 	background_image.visible = false
