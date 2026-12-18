@@ -90,3 +90,9 @@ func any_ships_remain() -> bool:
 		if n is Ship and !(n as Ship).is_dead():
 			return true
 	return false
+
+func any_capital_ships_remain() -> bool:
+	for n:Node in get_children():
+		if n is Ship and n.is_in_group('capital_ship') and !(n as Ship).is_dead():
+			return true
+	return false

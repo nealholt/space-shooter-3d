@@ -148,9 +148,10 @@ func check_win_loss(dead_thing:Ship) -> void:
 		elif WAVES4STAR1 < current_wave:
 			end_screen.victory([true, false, false])
 		else:
-				end_screen.defeat()
+			end_screen.defeat()
 		# Prevent reactivation of end_screen.
 		EventsBus.ship_died.disconnect(check_win_loss)
+		return
 	# Otherwise, something other than the player died.
 	
 	# If a friendly died, stop early

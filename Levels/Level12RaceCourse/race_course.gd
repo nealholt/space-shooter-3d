@@ -19,7 +19,7 @@ func checkpoint_reached() -> void:
 	if gate_index >= checkpoints.get_child_count():
 		# Update elapsed time on the end screen / Victory Layer
 		end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
-		# Award stars
+		# Award stars / ship icons
 		var awards:Array[bool] = [
 			elapsed_time < time_to_1_star,
 			elapsed_time < time_to_2_stars,

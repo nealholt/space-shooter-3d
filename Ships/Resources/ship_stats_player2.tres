@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ShipStats" format=3 uid="uid://cpdidw1cko6yk"]
+
+[ext_resource type="Script" uid="uid://bflupvkh65uf" path="res://Weapons/Guns/Resources/gun_stats.gd" id="1_oah4j"]
+[ext_resource type="Resource" uid="uid://coa1jlc52fxuo" path="res://Weapons/Guns/Resources/BlasterMKI.tres" id="2_7fv62"]
+[ext_resource type="Resource" uid="uid://c3nsko2en7767" path="res://Weapons/Guns/Resources/ShotgunMKI.tres" id="3_ib2bd"]
+[ext_resource type="Resource" uid="uid://cwbihjofcpss8" path="res://Weapons/Guns/Resources/MissileStandardMKI.tres" id="4_bcw7r"]
+[ext_resource type="Script" uid="uid://llcl4ev3hi63" path="res://Ships/Resources/ship_stats.gd" id="5_u1p6f"]
+
+[resource]
+script = ExtResource("5_u1p6f")
+max_health = 150.0
+target_reticle_text = "Corvette"
+guns = Array[ExtResource("1_oah4j")]([ExtResource("2_7fv62"), ExtResource("3_ib2bd")])
+missile_launcher = ExtResource("4_bcw7r")
+countermeasure = 1
+metadata/_custom_type_script = "uid://llcl4ev3hi63"

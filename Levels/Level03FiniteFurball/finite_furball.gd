@@ -52,6 +52,7 @@ func check_win_loss(dead_thing:Ship) -> void:
 				end_screen.victory([true, true, false])
 		# Prevent reactivation of end_screen.
 		EventsBus.ship_died.disconnect(check_win_loss)
+		return
 	# Otherwise, something other than the player died.
 	
 	# If a friendly died, stop early
