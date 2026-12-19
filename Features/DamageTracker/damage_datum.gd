@@ -23,10 +23,10 @@ func _init(data:ShootData) -> void:
 	if data.thing_hit:
 		thing_hit = data.thing_hit.get_name()
 		# This next bit is indented because you can't
-		# check if a thing has an ally_team if it doesn't
+		# check if a thing has an ally team if it doesn't
 		# exist
-		if 'ally_team' in data.thing_hit:
-			thing_team = data.thing_hit.ally_team
+		if 'team' in data.thing_hit:
+			thing_team = data.thing_hit.team
 	friendly_fire = shooter_team==thing_team
 	undamageable_hit = data.thing_hit and data.actual_damage==0.0
 	timed_out = !data.thing_hit

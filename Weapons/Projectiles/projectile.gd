@@ -147,7 +147,7 @@ func set_data(dat:ShootData) -> void:
 	# Override target in order to set target to be
 	# centermost enemy.
 	if autotarget:
-		if dat.shooter and dat.shooter.is_in_group("red_team"):
+		if dat.shooter and dat.shooter.is_in_group("red team"):
 			dat.target = Global.get_center_most_from_group("blue team",self)
 		else:
 			dat.target = Global.get_center_most_from_group("red team",self)

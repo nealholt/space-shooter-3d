@@ -37,7 +37,7 @@ var x_impulse: float = 0.0 # strafe left / right
 var y_impulse: float = 0.0 # strafe up / down
 
 # The following two variables get set by team_setup.gd
-var ally_team:String
+var team:String
 var enemy_team:String
 
 # Use state to control audio in EngineAV class.
@@ -192,3 +192,10 @@ func took_damage(_health:HealthComponent, _amount:float) -> void:
 @abstract func shoot(data:ShootData) -> void
 
 @abstract func enter_death_animation() -> void
+
+func set_team(t:String) -> void:
+	team = t
+	if team == "red team":
+		enemy_team = "blue team"
+	else:
+		enemy_team = "red team"

@@ -19,8 +19,7 @@ var orientation_data:TargetOrientationData
 
 # So turrets know what team they are on. These
 # are set in team_setup.gd
-var ally_team:String
-var enemy_team:String
+var team:String
 
 # Bullets fired by this turret should ignore collisions
 # with anything in this array
@@ -136,7 +135,7 @@ func _physics_process(delta: float) -> void:
 		# Get obstacle
 		var blocker:CollisionObject3D = RayOnDemand.me.get_obstacle()
 		# If line of sight is blocked by an ally, abort
-		if 'ally_team' in blocker and ally_team == blocker.ally_team:
+		if 'team' in blocker and team == blocker.team:
 			#print('LINE OF SIGHT BLOCKED BY ALLY')
 			return
 	# Otherwise proceed with targeting
@@ -165,3 +164,7 @@ func _on_health_component_health_lost(_health:HealthComponent, _amount:float) ->
 func _on_health_component_died() -> void:
 	VfxManager.play(VisualEffectSetting.VISUAL_EFFECT_TYPE.SINGLE_EXPLOSION_8X, global_position)
 	queue_free()
+
+
+func set_team(t:String) -> void:
+	team = t

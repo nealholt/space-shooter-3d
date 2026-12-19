@@ -163,7 +163,7 @@ func shoot(shoot_dat:ShootData) -> void:
 		if blocker != target.get_parent():
 			line_of_sight_lost.emit()
 		# If line of sight is blocked by an ally, abort
-		if 'ally_team' in blocker and ally_team == blocker.ally_team:
+		if 'team' in blocker and team == blocker.team:
 			return
 	
 	# GUNS:

@@ -1,8 +1,8 @@
 class_name TargetSelector extends Node
 
-var ally_team:String
-# Group from which targets will be selected
+var team:String
 var enemy_team:String
+
 # current target
 var target:HitBoxComponent
 var prefer_capital_ships:bool = false
@@ -23,3 +23,11 @@ func get_target(targeter:Node3D) -> Node3D:
 	if !is_instance_valid(target):
 		update_target(targeter)
 	return target
+
+
+func set_team(t:String) -> void:
+	team = t
+	if team == "red team":
+		enemy_team = "blue team"
+	else:
+		enemy_team = "red team"

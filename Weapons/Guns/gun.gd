@@ -47,7 +47,7 @@ var current_mag:int
 var reload_timer:Timer
 
 # So guns can know what team they're on
-var ally_team:String
+var team:String
 
 # Bullets fired by this gun should ignore collisions
 # with anything in this array
@@ -156,7 +156,7 @@ func shoot_actual() -> void:
 		# Create and fire bullet(s)
 		b = BulletSpawner.new_bullet(stats.bullet_type)
 		# Add to team group
-		Global.add_to_team_group(b, ally_team)
+		Global.add_to_team_group(b, team)
 		# Pass the bullet the data about the shooter,
 		# initial velocity, etcetera
 		b.set_data(data)
@@ -233,3 +233,7 @@ func add_new_reticle() -> void:
 	add_child(reticle)
 	# Update the reticle in process
 	set_process(true)
+
+
+func set_team(t:String) -> void:
+	team = t

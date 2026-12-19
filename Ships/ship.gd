@@ -67,8 +67,7 @@ var death_animation_timer:Timer
 
 # So ships know what team they are on. These
 # are set in team_setup.gd
-var ally_team:String
-var enemy_team:String
+var team:String
 
 # Bullets fired by this ship should ignore collisions
 # with anything in this array
@@ -384,3 +383,6 @@ func reset_target() -> void:
 	if controller:
 		controller.target_update_requested = true
 		controller.select_target(self)
+
+func set_team(t:String) -> void:
+	team = t

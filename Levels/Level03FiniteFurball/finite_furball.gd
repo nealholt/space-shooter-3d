@@ -56,7 +56,7 @@ func check_win_loss(dead_thing:Ship) -> void:
 	# Otherwise, something other than the player died.
 	
 	# If a friendly died, stop early
-	if dead_thing.ally_team != enemy_team.team:
+	if dead_thing.team != enemy_team.team:
 		return
 	# Otherwise an enemy died.
 	

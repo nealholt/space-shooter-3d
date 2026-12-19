@@ -48,8 +48,8 @@ func shoot() -> void:
 func set_shooter(shooter_in:Node3D) -> void:
 	shooter = shooter_in
 	shooter_name = shooter_in.get_name()
-	if 'ally_team' in shooter_in:
-		shooter_team = shooter_in.ally_team
+	if 'team' in shooter_in:
+		shooter_team = shooter_in.team
 
 func set_gun(g:Gun) -> void:
 	gun = g

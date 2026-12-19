@@ -41,6 +41,9 @@ func set_team_properties(parent_node:Node3D) -> void:
 	# Set teams and team colors of all
 	# relevant nodes that are encountered.
 	for child:Node in children:
+		# Members of the "team member" group are assigned to the
+		# 'red team' or 'blue team' which are used for targeting
+		# by character_body_control_parent.select_target_screen_center
 		if child.is_in_group("team member"):
 			child.add_to_group(team)
 		
@@ -56,13 +59,9 @@ func set_team_properties(parent_node:Node3D) -> void:
 		if child is BlenderModel:
 			child.apply_material(team_material)
 		
-		# Set team properties. Everything with
-		# a variable named ally_team and enemy_team
-		# will get those variables set to these strings!
-		if "ally_team" in child:
-			child.ally_team = team
-		if "enemy_team" in child:
-			child.enemy_team = enemy
+		# Set team property
+		if child.has_method("set_team"):
+			child.set_team(team)
 		
 		if child is TargetReticles:
 			child.set_color(reticle_color)
@@ -70,6 +69,12 @@ func set_team_properties(parent_node:Node3D) -> void:
 		if child is Contrail:
 			child._startColor = color
 
+
+# TODO I feel like the next three functions are bad
+# maybe and I should be using groups instead and then using
+# get_tree().get_nodes_in_group()
+# but it works and it's not a big improvment to change so
+# I'm leaving it for now.
 
 # Returns count of non-dead ships under this team node.
 # You CANNOT just check

@@ -90,7 +90,7 @@ var repeat_tone_min_time:float = 0.05 # seconds
 @onready var audio_timer: Timer = $AudioTimer
 
 # The following two variables get set by team_setup.gd
-var ally_team:String
+var team:String
 var enemy_team:String
 
 # I wish there was a way to decouple the missile lock group
@@ -379,3 +379,11 @@ func _on_audio_timer_timeout() -> void:
 		acquiring.show()
 		seeking_audio.play()
 		audio_timer.start(missile_lock.get_audio_delay(repeat_tone_min_time, repeat_tone_max_time))
+
+
+func set_team(t:String) -> void:
+	team = t
+	if team == "red team":
+		enemy_team = "blue team"
+	else:
+		enemy_team = "red team"
