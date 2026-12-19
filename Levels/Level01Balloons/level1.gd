@@ -50,16 +50,17 @@ func make_orb_at(pos:Vector3) -> void:
 # Use this custom check for level 1.
 func check_win_loss_alt() -> void:
 	kill_count += 1
-	if kills_to_win <= kill_count:
-		# Update elapsed time on the end screen / Victory Layer
-		end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
-		# Award stars
-		var awards:Array[bool] = [
-			elapsed_time < time_to_1_star,
-			elapsed_time < time_to_2_stars,
-			elapsed_time < time_to_3_stars
-		]
-		end_screen.victory(awards)
+	if kill_count < kills_to_win:
+		return
+	# Update elapsed time on the end screen / Victory Layer
+	end_screen.time_label.text = 'Elapsed Time '+get_elapsed_time()
+	# Award stars
+	var awards:Array[bool] = [
+		elapsed_time < time_to_1_star,
+		elapsed_time < time_to_2_stars,
+		elapsed_time < time_to_3_stars
+	]
+	end_screen.victory(awards)
 
 
 func get_random_position(radius:int) -> Vector3:

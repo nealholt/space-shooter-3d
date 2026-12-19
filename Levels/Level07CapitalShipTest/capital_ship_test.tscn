@@ -1,11 +1,17 @@
 [gd_scene format=3 uid="uid://cwts5v3tvcwab"]
 
 [ext_resource type="Script" uid="uid://i1dbvqbx17t" path="res://Features/TeamSetup/team_setup.gd" id="1_5h06f"]
-[ext_resource type="Script" uid="uid://ccx6vy4ddn6wf" path="res://Levels/level.gd" id="1_e2ue2"]
-[ext_resource type="PackedScene" uid="uid://dp3w08p8gkd3p" path="res://Ships/capital_ship_frigate.tscn" id="2_jciow"]
+[ext_resource type="Script" uid="uid://cehll64jj68y3" path="res://Levels/Level07CapitalShipTest/carrier_assault.gd" id="1_p1vla"]
 [ext_resource type="Texture2D" uid="uid://dis3t0y2s7fn6" path="res://Features/Skyboxes/pink_blue_path.png" id="2_syf3q"]
+[ext_resource type="PackedScene" uid="uid://diilp2vvcvj53" path="res://Ships/carrier.tscn" id="4_jbkr8"]
 [ext_resource type="PackedScene" uid="uid://juku72fh3dl0" path="res://Ships/fighter.tscn" id="5_tk3ba"]
+[ext_resource type="PackedScene" uid="uid://cruqo01kbn3ab" path="res://Attachments/Shield/shield.tscn" id="5_tmaji"]
+[ext_resource type="Script" uid="uid://c4rebesbspn8" path="res://Controllers/Resources/controller_stats.gd" id="5_x4ndd"]
 [ext_resource type="PackedScene" uid="uid://gmbtqjscbh5w" path="res://Controllers/player_movement_v_4.tscn" id="6_jbkr8"]
+[ext_resource type="PackedScene" uid="uid://i7qxmq7hwdhc" path="res://Attachments/Shield/shield_generator.tscn" id="7_x4ndd"]
+[ext_resource type="PackedScene" uid="uid://cjtrd5ktq5ypj" path="res://Ships/destroyer.tscn" id="10_2cl0p"]
+[ext_resource type="PackedScene" uid="uid://dpv3fsfu1trkj" path="res://Controllers/npc_controller.tscn" id="10_p1vla"]
+[ext_resource type="PackedScene" uid="uid://cb00fex7moxp5" path="res://UI/victory_layer.tscn" id="12_hgrmq"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_tk3ba"]
 panorama = ExtResource("2_syf3q")
@@ -24,8 +30,19 @@ tonemap_mode = 2
 glow_intensity = 0.5
 glow_bloom = 0.1
 
+[sub_resource type="Resource" id="Resource_2cl0p"]
+script = ExtResource("5_x4ndd")
+impulse = 0.0
+pitch = 0.0
+roll = 0.01
+yaw = 0.04
+friction_std = 10.0
+impulse_lerp = 0.1
+turning_lerp = 0.5
+metadata/_custom_type_script = "uid://c4rebesbspn8"
+
 [node name="CapitalShipTest" type="Node3D" unique_id=256524358]
-script = ExtResource("1_e2ue2")
+script = ExtResource("1_p1vla")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1742693848]
 environment = SubResource("Environment_tss5r")
@@ -39,20 +56,84 @@ shadow_enabled = true
 [node name="RedTeam" type="Node3D" parent="." unique_id=1847787211]
 script = ExtResource("1_5h06f")
 
-[node name="CapitalShipTest1" parent="RedTeam" unique_id=30493555 instance=ExtResource("2_jciow")]
+[node name="Carrier" parent="RedTeam" unique_id=1412780802 node_paths=PackedStringArray("shield") instance=ExtResource("4_jbkr8")]
+shield = NodePath("Shield")
+
+[node name="NPCController" parent="RedTeam/Carrier" index="15" unique_id=1852644041]
+x_speed = 0.0
+y_speed = 0.0
+stats = SubResource("Resource_2cl0p")
+
+[node name="Shield" parent="RedTeam/Carrier" unique_id=1992904425 instance=ExtResource("5_tmaji")]
+transform = Transform3D(800, 0, 0, 0, 800, 0, 0, 0, 800, 0, 0, 0)
+max_health = 99999.0
+recharge_delay = 1.0
+
+[node name="ShieldGenerator" parent="RedTeam/Carrier" unique_id=1564933571 node_paths=PackedStringArray("shield") instance=ExtResource("7_x4ndd")]
+transform = Transform3D(5, 0, 0, 0, -5, 7.54979e-07, 0, -7.54979e-07, -5, 0, -60, 30)
+shield = NodePath("../Shield")
 
 [node name="BlueTeam" type="Node3D" parent="." unique_id=563845766]
 script = ExtResource("1_5h06f")
 team = "blue team"
 
 [node name="Fighter" parent="BlueTeam" unique_id=1900985089 node_paths=PackedStringArray("controller") instance=ExtResource("5_tk3ba")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -500)
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -1731.0088)
 controller = NodePath("PlayerMovementV4")
-is_player = true
 
 [node name="AimAssist" parent="BlueTeam/Fighter" index="0" unique_id=936755743]
 angle_assist_limit = 5.0
 
 [node name="PlayerMovementV4" parent="BlueTeam/Fighter" unique_id=2093590034 instance=ExtResource("6_jbkr8")]
 
+[node name="Fighter2" parent="BlueTeam" unique_id=77766121 node_paths=PackedStringArray("controller") instance=ExtResource("5_tk3ba")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -31.455866, 0, -1608.062)
+controller = NodePath("NPCController")
+
+[node name="NPCController" parent="BlueTeam/Fighter2" unique_id=1499837713 instance=ExtResource("10_p1vla")]
+
+[node name="Fighter3" parent="BlueTeam" unique_id=1024030431 node_paths=PackedStringArray("controller") instance=ExtResource("5_tk3ba")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 33.696907, -13.874943, -1608.062)
+controller = NodePath("NPCController")
+
+[node name="NPCController" parent="BlueTeam/Fighter3" unique_id=410993641 instance=ExtResource("10_p1vla")]
+
+[node name="Fighter4" parent="BlueTeam" unique_id=1731758671 node_paths=PackedStringArray("controller") instance=ExtResource("5_tk3ba")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 33.696907, 30.87207, -1649.847)
+controller = NodePath("NPCController")
+
+[node name="NPCController" parent="BlueTeam/Fighter4" unique_id=597902452 instance=ExtResource("10_p1vla")]
+
+[node name="Destroyer" parent="BlueTeam" unique_id=433808346 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.86001915, 0, 0.5102617, 0.15569718, 0.9523101, 0.26241934, -0.4859274, 0.30513194, -0.8190049, 732.5809, 564.6177, -799.8908)
+
+[node name="Destroyer2" parent="BlueTeam" unique_id=547703789 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.71124846, -0.13220462, 0.69039667, 0.051509704, 0.9697123, 0.23875643, -0.70105094, 0.20537728, -0.6828966, 889.39874, 564.6177, -764.8768)
+
+[node name="Destroyer3" parent="BlueTeam" unique_id=42085261 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.7090598, -0.07721564, 0.70090806, 0.1556972, 0.9523102, 0.26241937, -0.6877446, 0.29520035, -0.6632225, 655.9337, 410.6611, -815.8998)
+
+[node name="Destroyer4" parent="BlueTeam" unique_id=2145845939 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(0.15009415, 0.23976672, -0.9591577, -0.031239122, 0.97081375, 0.23779204, 0.988178, -0.0057278723, 0.15320353, -1202.8737, 410.6611, 83.13971)
+
+[node name="Destroyer5" parent="BlueTeam" unique_id=2042932254 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(0.15009415, 0.23976672, -0.9591577, -0.031239122, 0.97081375, 0.23779204, 0.988178, -0.0057278723, 0.15320353, -1202.8737, 470.67206, 170.33008)
+
+[node name="Destroyer6" parent="BlueTeam" unique_id=606003941 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(0.15009415, 0.23976672, -0.9591577, -0.031239122, 0.97081375, 0.23779204, 0.988178, -0.0057278723, 0.15320353, -1202.8737, 470.67206, -30.497131)
+
+[node name="Destroyer7" parent="BlueTeam" unique_id=1836598660 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.99170184, 0.05813774, -0.11466146, 0.12294019, 0.6896611, -0.71362036, 0.03758919, -0.7217956, -0.6910856, -7.938843, -1184.5115, -1037.9944)
+
+[node name="Destroyer8" parent="BlueTeam" unique_id=634246239 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.99170184, 0.05813774, -0.11466146, 0.12294019, 0.6896611, -0.71362036, 0.03758919, -0.7217956, -0.6910856, -143.19766, -1225.9529, -1037.9944)
+
+[node name="Destroyer9" parent="BlueTeam" unique_id=1149945174 instance=ExtResource("10_2cl0p")]
+transform = Transform3D(-0.99170184, 0.05813774, -0.11466146, 0.12294019, 0.6896611, -0.71362036, 0.03758919, -0.7217956, -0.6910856, 224.30453, -1225.9529, -1037.9944)
+
+[node name="VictoryLayer" parent="." unique_id=281904847 instance=ExtResource("12_hgrmq")]
+visible = false
+
+[editable path="RedTeam/Carrier"]
+[editable path="RedTeam/Carrier/NPCController"]
 [editable path="BlueTeam/Fighter"]
