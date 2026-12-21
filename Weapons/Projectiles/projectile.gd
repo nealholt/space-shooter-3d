@@ -80,6 +80,11 @@ var aoe_range:float
 
 var bullet_type:String
 
+# Keep track of all the things this projectile has damaged
+# if it has a damaging_explosion so we can prevent dealing
+# damage twice over to the same target
+var damaged_targets:Array[Node3D] = []
+
 
 func _ready() -> void:
 	# Give the bullet a default velocity.
@@ -321,8 +326,12 @@ func damage_and_die(body:Node3D, collision_point:Vector3=Vector3.INF) -> bool:
 		if is_instance_valid(ray):
 			data.collision_pos = collision_point
 			data.collision_surf_norm = ray.get_collision_normal()
-		# Deliver damage
-		body.damage(data)
+		# Deliver damage unless we've already dealt it
+		if !damaged_targets.has(body):
+			body.damage(data)
+			damaged_targets.push_back(body)
+		#else:
+			#print('preventing redamaging in projectile.damage_and_die')
 		
 	# Previous was the damage part. Now do the dieing part.
 	return die_without_damaging(body, collision_point)
@@ -521,6 +530,9 @@ func explode_with_damage() -> void:
 	# Add an explosion to main_3d and properly
 	# queue free this ship
 	var explosion:ExplosionDamaging = damaging_explosion.instantiate()
+	# Set damage exceptions. These are things this projectile
+	# has already damaged and should not damage again.
+	explosion.damage_exceptions = damaged_targets
 	# Add to main_3d, not root, otherwise the added
 	# node might not be properly cleared when
 	# transitioning to a new scene.

@@ -184,5 +184,5 @@ func _get_missile() -> Projectile:
 	projectile.steer_strength = deg_to_rad(180)
 	# Add AoE explosion
 	projectile.damaging_explosion = damaging_explosion
-	projectile.aoe_range = 20.0
+	projectile.aoe_range = 5.0
 	return projectile

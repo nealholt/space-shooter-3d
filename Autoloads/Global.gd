@@ -43,7 +43,7 @@ func get_center_most_from_groups(group_array:Array[String], looker:Node3D) -> Hi
 		for i:int in range(1,group_array.size()):
 			# Loop over the targets in reverse order,
 			# removing targets that aren't in the group.
-			for j:int in range(targets.size()-1, 0, -1):
+			for j:int in range(targets.size()-1, -1, -1):
 				if !targets[j].is_in_group(group_array[i]):
 					targets.remove_at(j)
 		# If no targets remain, remove a group and try again
@@ -441,3 +441,12 @@ func player_feedback(collider:Node3D, shoot_data:ShootData) -> void:
 	else:
 		#print('hit but no damage') # bad_hit.wav
 		AudioManager.play(SoundEffectSetting.SOUND_EFFECT_TYPE.HIT_NO_DAMAGE)
+
+
+# Efficiently remove invalid references from an array
+func remove_invalid_references(array:Array) -> void:
+	# Loop backwards to safely modify the array while
+	# iterating through it.
+	for i:int in range(array.size()-1, -1, -1):
+		if !is_instance_valid(array[i]):
+			array.remove_at(i)

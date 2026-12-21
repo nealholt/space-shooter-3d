@@ -1,5 +1,4 @@
-extends Node
-class_name HealthComponent
+class_name HealthComponent extends Node
 # Inspired by this:
 # https://www.youtube.com/watch?v=74y6zWZfQKk&t=184s
 
@@ -9,6 +8,9 @@ signal died
 @export var max_health :float = 10.0
 @export var weakpoint_damage:float = 1.0 ## health lost per weakpoint destroyed
 @export var weakpoint_group:Node3D
+# If set to true, health pool is invulnerable until
+# all weakpoints are destroyed.
+@export var invulnerable_until_weakpoints_gone:bool = false
 
 # Only signal died once. If for some reason,
 # later on a component gets resurrected, then
@@ -16,12 +18,18 @@ signal died
 # resurrection.
 var signalled_died:bool = false
 
+var invulnerable:bool = false
+
 #Getters and Setters can be set right after the variable!
 #https://www.udemy.com/course/complete-godot-3d/learn/lecture/40514288#questions
 var health: float:
 	# This setter runs whenever current_health is changed,
 	# including basic assignment like in _ready()
 	set(new_health):
+		# Return early if invulnerable
+		if new_health < health and invulnerable:
+			return
+		# Determine change in health
 		var amount_lost:float = health-new_health
 		# Change health
 		health = new_health
@@ -43,6 +51,7 @@ func _ready() -> void:
 		# Connect to weakpoint destroyed signal
 		for wp:Node in weakpoint_group.get_children():
 			wp.connect('destroyed', _on_weakpoint_destroyed)
+		invulnerable = invulnerable_until_weakpoints_gone and 0 < weakpoint_group.get_child_count()
 
 
 func set_max_health(h:float) -> void:
@@ -56,6 +65,13 @@ func get_percent_health() -> float:
 
 func _on_weakpoint_destroyed() -> void:
 	health -= weakpoint_damage
+	# Check for vulnerability.
+	if invulnerable_until_weakpoints_gone:
+		for wp:Weakpoint in weakpoint_group.get_children():
+			if !wp.is_dead:
+				invulnerable = true
+				return
+		invulnerable = false
 
 
 func is_dead() -> bool:

@@ -129,9 +129,12 @@ func _ready() -> void:
 	# Add self (CharacterBody3D) to collision exceptions so
 	# bullets don't hit self.
 	collision_exceptions.push_back(self)
-	# Add shield, if any, to collision exceptions
+	# Add shield, if any, to collision exceptions.
+	# Also add this ship to the damageable area exception.
 	if shield:
-		collision_exceptions.push_back(shield.get_damageable_area())
+		var dam_area:DamageableArea = shield.get_damageable_area()
+		collision_exceptions.push_back(dam_area)
+		dam_area.damage_exception = self
 	# If there's no controller, then don't use physics process
 	if !controller:
 		set_physics_process(false)

@@ -26,6 +26,7 @@ material = SubResource("StandardMaterial3D_uudvm")
 radius = 5.0
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_uqtem"]
+radius = 5.0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_six0c"]
 transparency = 1
