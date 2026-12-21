@@ -42,9 +42,7 @@ func new_bullet(bt:BULLET_TYPE) -> Projectile:
 	var projectile : Projectile
 	match bt:
 		BULLET_TYPE.MISSILE:
-			projectile = missile_scene.instantiate()
-			projectile.control_type = Projectile.CONTROLLER.FIXED_ROTATION_SEEK
-			projectile.steer_strength = deg_to_rad(180) # Degrees of rotation per second
+			projectile = _get_missile()
 		BULLET_TYPE.DUMMY_PLACEHOLDER: # Replace me when you have a chance
 			projectile = null
 		BULLET_TYPE.BASIC_RAY:
@@ -142,12 +140,12 @@ func _get_proxy_fuse() -> Projectile:
 	# Create area with collision shape
 	var collision_shape :CollisionShape3D = CollisionShape3D.new()
 	collision_shape.shape = SphereShape3D.new()
+	collision_shape.shape.set_radius(3.0)
 	var a :Area3D = Area3D.new()
 	a.add_child(collision_shape)
 	a.monitorable = false # The area monitors, it doesn't need others monitoring it
 	a.collision_layer = 0 # I am
 	a.collision_mask = Global.EVERYTHING_COLL_LAYER # I hit
-	a.scale = Vector3(3.0, 3.0, 3.0)
 	projectile.add_child(a)
 	projectile.proxy_fuse_area = a
 	projectile.does_ricochet = false
@@ -175,4 +173,16 @@ func _get_sparkle_trail() -> Projectile:
 	projectile.deathExplosion = VisualEffectSetting.VISUAL_EFFECT_TYPE.SINGLE_EXPLOSION_8X
 	projectile.wrap_up_time = 5.0
 	projectile.does_ricochet = false
+	return projectile
+
+
+# This function gets a standard missile with the smoky trail.
+func _get_missile() -> Projectile:
+	var projectile:Projectile = missile_scene.instantiate()
+	projectile.control_type = Projectile.CONTROLLER.FIXED_ROTATION_SEEK
+	# Degrees of rotation per second
+	projectile.steer_strength = deg_to_rad(180)
+	# Add AoE explosion
+	projectile.damaging_explosion = damaging_explosion
+	projectile.aoe_range = 20.0
 	return projectile

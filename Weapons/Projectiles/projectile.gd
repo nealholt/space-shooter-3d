@@ -64,8 +64,9 @@ var wrap_up_timer:Timer
 
 # Only set this if a damage-dealing explosion
 # should go off when the bullet hits something.
-@export var damaging_explosion:PackedScene
-
+# This is used for missiles and other explosive munitions.
+var damaging_explosion:PackedScene
+var aoe_range:float
 
 # Use this for timed fuse explosives, explosives go
 # off when the bullet times out. If this is true
@@ -528,6 +529,8 @@ func explode_with_damage() -> void:
 	explosion.global_position = global_position
 	# Pass forward shoot data
 	explosion.set_shoot_data(data)
+	# Set explosion radius
+	explosion.set_radius(aoe_range)
 
 
 # This is used by countermeasures

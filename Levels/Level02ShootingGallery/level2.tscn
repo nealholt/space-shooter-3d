@@ -27,6 +27,8 @@
 [ext_resource type="Resource" uid="uid://c6ie208dfiyb6" path="res://Weapons/Guns/Resources/LaserGuidedMissileMKI.tres" id="22_mqw0e"]
 [ext_resource type="PackedScene" uid="uid://b5exo1u3hem8p" path="res://Weapons/Guns/gun.tscn" id="26_tisya"]
 [ext_resource type="Script" uid="uid://ca2712x8w66sq" path="res://Levels/Level02ShootingGallery/TestGun.gd" id="27_t3dko"]
+[ext_resource type="Resource" uid="uid://cwbihjofcpss8" path="res://Weapons/Guns/Resources/MissileStandardMKI.tres" id="29_pf1fj"]
+[ext_resource type="Script" uid="uid://bwu5j2ocybtcg" path="res://Levels/Level02ShootingGallery/test_missile.gd" id="30_xuir8"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_1bvmw"]
 panorama = ExtResource("1_qb1ff")
@@ -248,4 +250,19 @@ script = ExtResource("27_t3dko")
 wait_time = 0.5
 autostart = true
 
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=591219255]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4000, 73.098, -213.974)
+mesh = SubResource("BoxMesh_5feyy")
+
+[node name="Gun" parent="MeshInstance3D2" unique_id=75897987 instance=ExtResource("26_tisya")]
+stats = ExtResource("29_pf1fj")
+
+[node name="Node" type="Node" parent="MeshInstance3D2/Gun" unique_id=1615390025]
+script = ExtResource("30_xuir8")
+
+[node name="Timer" type="Timer" parent="MeshInstance3D2/Gun/Node" unique_id=1392615343]
+wait_time = 10.0
+autostart = true
+
 [connection signal="timeout" from="MeshInstance3D/Gun/Node/Timer" to="MeshInstance3D/Gun/Node" method="_on_timer_timeout"]
+[connection signal="timeout" from="MeshInstance3D2/Gun/Node/Timer" to="MeshInstance3D2/Gun/Node" method="_on_timer_timeout"]

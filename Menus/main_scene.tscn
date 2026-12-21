@@ -89,6 +89,11 @@ layout_mode = 2
 theme = ExtResource("3_iacmt")
 text = "Carrier Assault"
 
+[node name="LoadSpaceStationDefense" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=2088013761]
+layout_mode = 2
+theme = ExtResource("3_iacmt")
+text = "Space Station Defense"
+
 [node name="TestsLabel" type="Label" parent="Menu/HBoxContainer/SceneOptions" unique_id=418423955]
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
@@ -113,12 +118,6 @@ text = "Test: Shield"
 layout_mode = 2
 theme = ExtResource("3_iacmt")
 text = "Test: Asteroids"
-
-[node name="LoadSpaceStationDefense" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=2088013761]
-layout_mode = 2
-theme = ExtResource("3_iacmt")
-text = "Level: Space Station Defense
-(Uses Controller V5)"
 
 [node name="LoadCollisionAvoid" type="Button" parent="Menu/HBoxContainer/SceneOptions" unique_id=1341932190]
 layout_mode = 2
@@ -593,11 +592,11 @@ progress_label_pre_text = "Loading: "
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadInfinite" to="." method="load_level" binds= ["Level03OneVsFive/level3"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadCapitalShipBattle" to="." method="load_level" binds= ["Level04CapitalShipBattle/level04"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadCarrierAssault" to="." method="load_level" binds= ["Level07CapitalShipTest/capital_ship_test"]]
+[connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadSpaceStationDefense" to="." method="load_level" binds= ["Level11SpaceStation/EverythingLevel"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadShootingGallery" to="." method="load_level" binds= ["Level02ShootingGallery/level2"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadTurretTest" to="." method="load_level" binds= ["Level06TurretTest/TurretTesting"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadShield" to="." method="load_level" binds= ["Level09ShieldTest/shield_experiments"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadAsteroids" to="." method="load_level" binds= ["Level10Asteroids/AsteroidField"]]
-[connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadSpaceStationDefense" to="." method="load_level" binds= ["Level11SpaceStation/EverythingLevel"]]
 [connection signal="pressed" from="Menu/HBoxContainer/SceneOptions/LoadCollisionAvoid" to="." method="load_level" binds= ["Level13CollisionAvoid/CollisionAvoidTest"]]
 [connection signal="pressed" from="Menu/HBoxContainer/Settings/ToggleFullscreen" to="." method="_on_toggle_fullscreen_pressed"]
 [connection signal="toggled" from="Menu/HBoxContainer/Settings/ToggleControls" to="." method="_on_toggle_controls_toggled"]

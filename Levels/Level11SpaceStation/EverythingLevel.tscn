@@ -77,7 +77,6 @@ transform = Transform3D(-0.8321091, 0, 0.55461216, 0, 1, 0, -0.55461216, 0, -0.8
 stats = ExtResource("7_tcc1m")
 controller = NodePath("PlayerMovementV4")
 shield = NodePath("Shield")
-is_player = true
 
 [node name="AimAssist" parent="BlueTeam/Player" index="0" unique_id=936755743]
 angle_assist_limit = 5.0
